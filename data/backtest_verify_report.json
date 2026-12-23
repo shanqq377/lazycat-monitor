@@ -1,0 +1,178 @@
+[
+  {
+    "name": "1. 创/红 (WB)",
+    "status": "PASS",
+    "actual": {
+      "start_date": "2016-02-01",
+      "end_date": "2026-12-17",
+      "days": 2642,
+      "total_ret": 4.0437,
+      "cagr": 0.167,
+      "ann_vol": 0.1746,
+      "max_dd": -0.2638,
+      "sharpe": 0.96,
+      "calmar": 0.63,
+      "monthly_win_rate": 0.5923
+    },
+    "benchmark": {
+      "cagr": 0.1549,
+      "max_dd": -0.2646
+    },
+    "cagr_diff": 0.0121,
+    "dd_diff": 0.0008
+  },
+  {
+    "name": "2. 创/红 (GPT)",
+    "status": "PASS",
+    "actual": {
+      "start_date": "2016-02-01",
+      "end_date": "2026-12-17",
+      "days": 2642,
+      "total_ret": 9.2643,
+      "cagr": 0.2488,
+      "ann_vol": 0.1805,
+      "max_dd": -0.198,
+      "sharpe": 1.38,
+      "calmar": 1.26,
+      "monthly_win_rate": 0.6385
+    },
+    "benchmark": {
+      "cagr": 0.2388,
+      "max_dd": -0.1971
+    },
+    "cagr_diff": 0.01,
+    "dd_diff": -0.0009
+  },
+  {
+    "name": "3. 红利 N5",
+    "status": "PASS",
+    "actual": {
+      "start_date": "2016-01-04",
+      "end_date": "2026-12-11",
+      "days": 2737,
+      "total_ret": 1.8942,
+      "cagr": 0.1028,
+      "ann_vol": 0.0844,
+      "max_dd": -0.1232,
+      "sharpe": 1.22,
+      "calmar": 0.83,
+      "monthly_win_rate": 0.687
+    },
+    "benchmark": {
+      "cagr": 0.0978,
+      "max_dd": -0.1152
+    },
+    "cagr_diff": 0.005,
+    "dd_diff": -0.008
+  },
+  {
+    "name": "4. 红利 V2",
+    "status": "PASS",
+    "actual": {
+      "start_date": "2016-01-04",
+      "end_date": "2026-12-11",
+      "days": 2737,
+      "total_ret": 1.9346,
+      "cagr": 0.1042,
+      "ann_vol": 0.1091,
+      "max_dd": -0.2106,
+      "sharpe": 0.96,
+      "calmar": 0.49,
+      "monthly_win_rate": 0.6412
+    },
+    "benchmark": {
+      "cagr": 0.101,
+      "max_dd": -0.2049
+    },
+    "cagr_diff": 0.0032,
+    "dd_diff": -0.0057
+  },
+  {
+    "name": "5. MARP基金 1x",
+    "status": "PASS",
+    "actual": {
+      "start_date": "2014-09-01",
+      "end_date": "2026-11-26",
+      "days": 2981,
+      "total_ret": 0.9088,
+      "cagr": 0.0562,
+      "ann_vol": 0.0187,
+      "max_dd": -0.0309,
+      "sharpe": 3.01,
+      "calmar": 1.82,
+      "monthly_win_rate": 0.7671
+    },
+    "benchmark": {
+      "cagr": 0.0568,
+      "max_dd": -0.031
+    },
+    "cagr_diff": -0.0006,
+    "dd_diff": 0.0001
+  },
+  {
+    "name": "5. MARP基金 2x",
+    "status": "PASS",
+    "actual": {
+      "start_date": "2014-09-01",
+      "end_date": "2026-11-26",
+      "days": 2981,
+      "total_ret": 1.0626,
+      "cagr": 0.0631,
+      "ann_vol": 0.0314,
+      "max_dd": -0.0571,
+      "sharpe": 2.01,
+      "calmar": 1.11,
+      "monthly_win_rate": 0.7329
+    },
+    "benchmark": {
+      "cagr": 0.0644,
+      "max_dd": -0.0588
+    },
+    "cagr_diff": -0.0013,
+    "dd_diff": 0.0017
+  },
+  {
+    "name": "5. MARP基金 3x",
+    "status": "PASS",
+    "actual": {
+      "start_date": "2014-09-01",
+      "end_date": "2026-11-26",
+      "days": 2981,
+      "total_ret": 1.2213,
+      "cagr": 0.0698,
+      "ann_vol": 0.0456,
+      "max_dd": -0.0995,
+      "sharpe": 1.53,
+      "calmar": 0.7,
+      "monthly_win_rate": 0.6781
+    },
+    "benchmark": {
+      "cagr": 0.0718,
+      "max_dd": -0.1022
+    },
+    "cagr_diff": -0.002,
+    "dd_diff": 0.0027
+  },
+  {
+    "name": "5. MARP基金 5x",
+    "status": "PASS",
+    "actual": {
+      "start_date": "2014-09-01",
+      "end_date": "2026-11-26",
+      "days": 2981,
+      "total_ret": 1.5505,
+      "cagr": 0.0824,
+      "ann_vol": 0.0753,
+      "max_dd": -0.1808,
+      "sharpe": 1.09,
+      "calmar": 0.46,
+      "monthly_win_rate": 0.6096
+    },
+    "benchmark": {
+      "cagr": 0.0858,
+      "max_dd": -0.1852
+    },
+    "cagr_diff": -0.0034,
+    "dd_diff": 0.0044
+  }
+]

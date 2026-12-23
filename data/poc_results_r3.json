@@ -1,0 +1,374 @@
+[
+  {
+    "name": "1. CSIndex H00922 中证红利全收益",
+    "status": "OK",
+    "elapsed_s": 1.51,
+    "rows": 4124,
+    "cols": [
+      "tradeDate",
+      "indexCode",
+      "indexNameCnAll",
+      "indexNameCn",
+      "indexNameEnAll",
+      "indexNameEn",
+      "open",
+      "high",
+      "low",
+      "close"
+    ],
+    "min_date": "20100101",
+    "max_date": "20261223",
+    "summary": "rows=4124 (20100101..20261223), peg_non_null=3699 (20110628..20261223), latest_peg=9.13",
+    "peg_non_null": 3699,
+    "peg_range": "20110628..20261223",
+    "latest_peg": 9.13
+  },
+  {
+    "name": "1. CSIndex 000922 中证红利",
+    "status": "OK",
+    "elapsed_s": 1.79,
+    "rows": 4124,
+    "cols": [
+      "tradeDate",
+      "indexCode",
+      "indexNameCnAll",
+      "indexNameCn",
+      "indexNameEnAll",
+      "indexNameEn",
+      "open",
+      "high",
+      "low",
+      "close"
+    ],
+    "min_date": "20100101",
+    "max_date": "20261223",
+    "summary": "rows=4124 (20100101..20261223), peg_non_null=3699 (20110628..20261223), latest_peg=9.13",
+    "peg_non_null": 3699,
+    "peg_range": "20110628..20261223",
+    "latest_peg": 9.13
+  },
+  {
+    "name": "1. CSIndex 000985 中证全指",
+    "status": "OK",
+    "elapsed_s": 0.65,
+    "rows": 4124,
+    "cols": [
+      "tradeDate",
+      "indexCode",
+      "indexNameCnAll",
+      "indexNameCn",
+      "indexNameEnAll",
+      "indexNameEn",
+      "open",
+      "high",
+      "low",
+      "close"
+    ],
+    "min_date": "20100101",
+    "max_date": "20261223",
+    "summary": "rows=4124 (20100101..20261223), peg_non_null=3699 (20110628..20261223), latest_peg=16.07",
+    "peg_non_null": 3699,
+    "peg_range": "20110628..20261223",
+    "latest_peg": 16.07
+  },
+  {
+    "name": "1. CSIndex 000300 沪深300",
+    "status": "OK",
+    "elapsed_s": 1.19,
+    "rows": 4123,
+    "cols": [
+      "tradeDate",
+      "indexCode",
+      "indexNameCnAll",
+      "indexNameCn",
+      "indexNameEnAll",
+      "indexNameEn",
+      "open",
+      "high",
+      "low",
+      "close"
+    ],
+    "min_date": "20100101",
+    "max_date": "20261223",
+    "summary": "rows=4123 (20100101..20261223), peg_non_null=3698 (20110628..20261223), latest_peg=13.08",
+    "peg_non_null": 3698,
+    "peg_range": "20110628..20261223",
+    "latest_peg": 13.08
+  },
+  {
+    "name": "1. CSIndex 000852 中证1000",
+    "status": "OK",
+    "elapsed_s": 0.87,
+    "rows": 4124,
+    "cols": [
+      "tradeDate",
+      "indexCode",
+      "indexNameCnAll",
+      "indexNameCn",
+      "indexNameEnAll",
+      "indexNameEn",
+      "open",
+      "high",
+      "low",
+      "close"
+    ],
+    "min_date": "20100101",
+    "max_date": "20261223",
+    "summary": "rows=4124 (20100101..20261223), peg_non_null=3519 (20120629..20261223), latest_peg=24.21",
+    "peg_non_null": 3519,
+    "peg_range": "20120629..20261223",
+    "latest_peg": 24.21
+  },
+  {
+    "name": "1. CSIndex 000001 上证指数",
+    "status": "OK",
+    "elapsed_s": 1.7,
+    "rows": 4124,
+    "cols": [
+      "tradeDate",
+      "indexCode",
+      "indexNameCnAll",
+      "indexNameCn",
+      "indexNameEnAll",
+      "indexNameEn",
+      "open",
+      "high",
+      "low",
+      "close"
+    ],
+    "min_date": "20100101",
+    "max_date": "20261223",
+    "summary": "rows=4124 (20100101..20261223), peg_non_null=3697 (20110628..20261223), latest_peg=14.42",
+    "peg_non_null": 3697,
+    "peg_range": "20110628..20261223",
+    "latest_peg": 14.42
+  },
+  {
+    "name": "2a. 非push2指数接口清单",
+    "status": "OK",
+    "elapsed_s": 0.0,
+    "apis": [
+      "index_analysis_daily_sw",
+      "index_commodity_price_sina",
+      "index_detail_hist_cni",
+      "index_global_hist_em",
+      "index_global_hist_sina",
+      "index_hist_cni",
+      "index_hist_csindex",
+      "index_hist_fund_sw",
+      "index_hist_sw",
+      "index_hk_daily_em",
+      "index_hk_daily_sina",
+      "index_hk_spot_em",
+      "index_hk_spot_sina",
+      "index_stock_cons_sina",
+      "index_us_daily_sina",
+      "index_zh_daily_em",
+      "index_zh_daily_sina",
+      "index_zh_daily_tx",
+      "index_zh_hist_em",
+      "index_zh_hist_min_em",
+      "index_zh_spot_sina"
+    ],
+    "summary": "count=21: ['index_analysis_daily_sw', 'index_commodity_price_sina', 'index_detail_hist_cni', 'index_global_hist_em', 'index_global_hist_sina', 'index_hist_cni', 'index_hist_csindex', 'index_hist_fund_sw', 'index_hist_sw', 'index_hk_daily_em', 'index_hk_daily_sina', 'index_hk_spot_em']"
+  },
+  {
+    "name": "2. 创业板R(新浪) index_zh_daily_sina(sz399606)",
+    "status": "OK",
+    "elapsed_s": 0.42,
+    "rows": 4023,
+    "cols": [
+      "date",
+      "open",
+      "high",
+      "low",
+      "close",
+      "volume"
+    ],
+    "min_date": "2010-06-01",
+    "max_date": "2026-12-23",
+    "summary": "rows=4023, range=2010-06-01..2026-12-23, cols=['date', 'open', 'high', 'low', 'close', 'volume']"
+  },
+  {
+    "name": "2. 创业板指(新浪) index_zh_daily_sina(sz399006)",
+    "status": "OK",
+    "elapsed_s": 0.23,
+    "rows": 4023,
+    "cols": [
+      "date",
+      "open",
+      "high",
+      "low",
+      "close",
+      "volume"
+    ],
+    "min_date": "2010-06-01",
+    "max_date": "2026-12-23",
+    "summary": "rows=4023, range=2010-06-01..2026-12-23, cols=['date', 'open', 'high', 'low', 'close', 'volume']"
+  },
+  {
+    "name": "2. 创业板R(腾讯) index_zh_daily_tx(sz399606)",
+    "status": "OK",
+    "elapsed_s": 4.77,
+    "rows": 4022,
+    "cols": [
+      "date",
+      "open",
+      "close",
+      "high",
+      "low",
+      "volume",
+      "turnover",
+      "amount"
+    ],
+    "min_date": "2010-06-02",
+    "max_date": "2026-12-23",
+    "summary": "rows=4022, range=2010-06-02..2026-12-23, cols=['date', 'open', 'close', 'high', 'low', 'volume']"
+  },
+  {
+    "name": "2. 创业板指(腾讯) index_zh_daily_tx(sz399006)",
+    "status": "OK",
+    "elapsed_s": 4.75,
+    "rows": 4021,
+    "cols": [
+      "date",
+      "open",
+      "close",
+      "high",
+      "low",
+      "volume",
+      "turnover",
+      "amount"
+    ],
+    "min_date": "2010-06-02",
+    "max_date": "2026-12-23",
+    "summary": "rows=4021, range=2010-06-02..2026-12-23, cols=['date', 'open', 'close', 'high', 'low', 'volume']"
+  },
+  {
+    "name": "2. 国证成长(腾讯) index_zh_daily_tx(sz399370)",
+    "status": "OK",
+    "elapsed_s": 4.94,
+    "rows": 3871,
+    "cols": [
+      "date",
+      "open",
+      "close",
+      "high",
+      "low",
+      "volume",
+      "turnover",
+      "amount"
+    ],
+    "min_date": "2011-01-17",
+    "max_date": "2026-12-23",
+    "summary": "rows=3871, range=2011-01-17..2026-12-23, cols=['date', 'open', 'close', 'high', 'low', 'volume']"
+  },
+  {
+    "name": "2. 国证价值(腾讯) index_zh_daily_tx(sz399371)",
+    "status": "OK",
+    "elapsed_s": 4.9,
+    "rows": 3871,
+    "cols": [
+      "date",
+      "open",
+      "close",
+      "high",
+      "low",
+      "volume",
+      "turnover",
+      "amount"
+    ],
+    "min_date": "2011-01-17",
+    "max_date": "2026-12-23",
+    "summary": "rows=3871, range=2011-01-17..2026-12-23, cols=['date', 'open', 'close', 'high', 'low', 'volume']"
+  },
+  {
+    "name": "2. 恒生科技(新浪) index_hk_daily_sina(HSTECH)",
+    "status": "OK",
+    "elapsed_s": 0.29,
+    "rows": 1562,
+    "cols": [
+      "date",
+      "open",
+      "high",
+      "low",
+      "close",
+      "volume",
+      "amount"
+    ],
+    "min_date": "2020-08-17",
+    "max_date": "2026-12-22",
+    "summary": "rows=1562, range=2020-08-17..2026-12-22, cols=['date', 'open', 'high', 'low', 'close', 'volume']"
+  },
+  {
+    "name": "3. 人民币存款(同花顺) (macro_china_rmb_deposit_ths)",
+    "status": "OK",
+    "elapsed_s": 0.24,
+    "rows": 30,
+    "cols": [
+      "月份",
+      "新增存款-数量",
+      "新增存款-同比",
+      "新增存款-环比",
+      "新增企业存款-数量",
+      "新增企业存款-同比",
+      "新增企业存款-环比",
+      "新增储蓄存款-数量",
+      "新增储蓄存款-同比",
+      "新增储蓄存款-环比"
+    ],
+    "min_date": "2024-06",
+    "max_date": "2026-11",
+    "summary": "rows=30, range=2024-06..2026-11, cols=['月份', '新增存款-数量', '新增存款-同比', '新增存款-环比', '新增企业存款-数量', '新增企业存款-同比']"
+  },
+  {
+    "name": "3. 存款(宏观) (macro_china_deposit)",
+    "status": "OK",
+    "elapsed_s": 0.24,
+    "rows": 227,
+    "cols": [
+      "月份",
+      "当月",
+      "同比增长",
+      "环比增长",
+      "累计"
+    ],
+    "min_date": "2008年01月份",
+    "max_date": "2026年11月份",
+    "summary": "rows=227, range=2008年01月份..2026年11月份, cols=['月份', '当月', '同比增长', '环比增长', '累计']"
+  },
+  {
+    "name": "3. 全A PE TTM/LYR (stock_a_ttm_lyr)",
+    "status": "OK",
+    "elapsed_s": 4.6,
+    "rows": 264,
+    "cols": [
+      "date",
+      "middlePETTM",
+      "averagePETTM",
+      "middlePELYR",
+      "averagePELYR",
+      "close",
+      "quantileInAllHistoryMiddlePeTtm",
+      "quantileInRecent10YearsMiddlePeTtm",
+      "quantileInAllHistoryAveragePeTtm",
+      "quantileInRecent10YearsAveragePeTtm"
+    ],
+    "min_date": "2005-01-31",
+    "max_date": "2026-12-22",
+    "summary": "rows=264, range=2005-01-31..2026-12-22, cols=['date', 'middlePETTM', 'averagePETTM', 'middlePELYR', 'averagePELYR', 'close']"
+  },
+  {
+    "name": "3. A股股息率(乐咕) (stock_a_gxl_lg)",
+    "status": "OK",
+    "elapsed_s": 5.68,
+    "rows": 5337,
+    "cols": [
+      "日期",
+      "股息率"
+    ],
+    "min_date": "2005-01-04",
+    "max_date": "2026-12-23",
+    "summary": "rows=5337, range=2005-01-04..2026-12-23, cols=['日期', '股息率']"
+  }
+]

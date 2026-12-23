@@ -1,0 +1,113 @@
+name: Daily LazyCat Monitor
+
+on:
+  schedule:
+    # 北京时间 21:30 主跑 (UTC 13:30, 周一至周五)
+    - cron: "30 13 * * 1-5"
+    # 北京时间 08:30 缺漏补跑 (UTC 00:30, 周二至周六)
+    - cron: "30 0 * * 2-6"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "运行模式 (main / retry)"
+        required: false
+        default: "main"
+        type: choice
+        options:
+          - main
+          - retry
+      send_mail:
+        description: "是否发送邮件"
+        required: false
+        default: true
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  group: lazycat-monitor-run
+  cancel-in-progress: false
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v4
+        with:
+          enable-cache: true
+
+      - name: Install dependencies (locked)
+        run: uv sync --frozen
+
+      - name: Determine run mode
+        id: mode
+        shell: bash
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "run_mode=${{ github.event.inputs.mode }}" >> "$GITHUB_OUTPUT"
+            echo "force_flag=--force-run" >> "$GITHUB_OUTPUT"
+            if [ "${{ github.event.inputs.send_mail }}" = "true" ]; then
+              echo "mail_flag=--send-mail" >> "$GITHUB_OUTPUT"
+            else
+              echo "mail_flag=" >> "$GITHUB_OUTPUT"
+            fi
+          elif [ "${{ github.event.schedule }}" = "30 0 * * 2-6" ]; then
+            echo "run_mode=retry" >> "$GITHUB_OUTPUT"
+            echo "force_flag=" >> "$GITHUB_OUTPUT"
+            echo "mail_flag=--send-mail" >> "$GITHUB_OUTPUT"
+          else
+            echo "run_mode=main" >> "$GITHUB_OUTPUT"
+            echo "force_flag=" >> "$GITHUB_OUTPUT"
+            echo "mail_flag=--send-mail" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Run LazyCat Monitor pipeline
+        env:
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS }}
+          MAIL_TO: ${{ secrets.MAIL_TO }}
+          DASHBOARD_URL: ${{ secrets.DASHBOARD_URL }}
+        run: |
+          uv run python -m src.main \
+            --mode "${{ steps.mode.outputs.run_mode }}" \
+            ${{ steps.mode.outputs.force_flag }} \
+            ${{ steps.mode.outputs.mail_flag }}
+
+      - name: Commit updated cache, snapshot and report
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/cache/ docs/data/ reports/
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git commit -m "chore(data): daily monitor update $(date -u +%Y-%m-%d)"
+          git pull --rebase origin main
+          git push origin main
+
+      - name: Send crash fallback alert on failure
+        if: failure()
+        env:
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS }}
+          MAIL_TO: ${{ secrets.MAIL_TO }}
+        run: |
+          uv run python -m src.mailer \
+            --failure \
+            --error "GitHub Actions job failed on ${{ github.ref_name }}" \
+            --run-url "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"

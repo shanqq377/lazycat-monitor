@@ -1,0 +1,1 @@
+"""LazyCat Monitor package."""

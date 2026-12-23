@@ -1,0 +1,100 @@
+# 懒猫指标监控与策略信号系统 — 全局配置（无敏感信息，可安全入库）
+# 邮件 SMTP 凭证与 MAIL_TO 请通过环境变量或 GitHub Repository Secrets 注入
+
+system:
+  timezone: "Asia/Shanghai"
+  mail_mode: "daily" # daily: 每交易日发送 | smart: 仅调仓日/周五/告警/异常发送
+  min_rebalance_delta: 0.01 # 仓位变动绝对值 < 1% 时标注“微调可忽略”
+
+sla:
+  t0_lag_days: 0          # A股宽基/策略指数/申万行业/金银
+  t1_lag_days: 1          # 两融/10Y美债
+  hk_lag_calendar_days: 3 # 恒生科技（港股独立日历）
+  open_account_max_days: 45
+  household_deposit_max_days: 65
+
+l1_temperature:
+  lookback_years: 10
+  pe_index: "000300" # 参与水温合成的宽基绝对PE（默认沪深300）
+  weights:
+    erp: 0.25
+    fund_3y_cagr: 0.25
+    deposit_to_mcap: 0.25
+    index_pe: 0.25
+
+l2_rules:
+  ma60_confirm_days: 3
+  dividend_drawdown_mode: "ath" # ath: 历史最高点 | rolling_250: 近250日最高点
+  dividend_min_yield: 0.04
+
+l3_industries:
+  # 申万一级行业（2021新口径）固定分组
+  dividend_core_five:
+    - "银行"
+    - "煤炭"
+    - "石油石化"
+    - "公用事业"
+    - "交通运输"
+  tmt_four:
+    - "电子"
+    - "通信"
+    - "计算机"
+    - "传媒"
+
+strategies:
+  rotation_wb:
+    enabled: true
+    momentum_days: 250
+    vol_days: 20
+    vol_target: 0.18
+    cash_annual_yield: 0.023
+  rotation_gpt:
+    enabled: true
+    quarter_months: [3, 6, 9, 12]
+    vol_days: 20
+    vol_threshold: 0.30
+    dividend_ma_months: 10
+    dividend_ret_months: 6
+    fee_rate: 0.0005
+    cash_annual_yield: 0.0
+  dividend_n5:
+    enabled: true
+    lookback_days: 1250
+    ma_days: 120
+  dividend_v2:
+    enabled: true
+    lookback_days: 1250
+    ma_days: 120
+  marp:
+    enabled: true
+    cov_days: 250
+    risk_budget:
+      hs300: 0.20
+      zz500: 0.20
+      bond: 0.40
+      gold: 0.20
+    leverage_tiers: [1, 2, 3, 5]
+
+etf_mapping:
+  cyb:
+    name: "创业板ETF"
+    code: "159915"
+  dividend:
+    name: "中证红利ETF"
+    code: "515080"
+  hs300:
+    name: "沪深300ETF"
+    code: "510300"
+  zz500:
+    name: "中证500ETF"
+    code: "510500"
+  bond:
+    name: "5年国债ETF / 活跃国债ETF"
+    code: "511010"
+    note: "请勿用30年国债ETF(511090)替代综合债仓位，避免久期放大破坏风险平价"
+  gold:
+    name: "黄金ETF"
+    code: "518880"
+  cash:
+    name: "银华日利"
+    code: "511880"

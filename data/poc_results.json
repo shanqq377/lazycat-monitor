@@ -1,0 +1,435 @@
+[
+  {
+    "name": "0. 交易日历 tool_trade_date_hist_sina",
+    "status": "FAIL",
+    "elapsed_s": 0.0,
+    "error": "AttributeError: tool_trade_date_hist_sina 已在 1.20.45 更名为 calendar_trade_date_hist_sina，请改用 ak.calendar_trade_date_hist_sina；参数与返回的列也可能有调整，用 ak.interface_info(\"calendar_trade_date_hist_sina\") 查看。完整对照见 https://akshare.akfamily.xyz/changelog.html#changelog-rename"
+  },
+  {
+    "name": "1a. 中证红利全收益 H00922 (CSIndex官网API)",
+    "status": "OK",
+    "elapsed_s": 1.16,
+    "rows": 3395,
+    "cols": [
+      "tradeDate",
+      "indexCode",
+      "indexNameCnAll",
+      "indexNameCn",
+      "indexNameEnAll",
+      "indexNameEn",
+      "open",
+      "high",
+      "low",
+      "close"
+    ],
+    "date_col": "tradeDate",
+    "min_date": "20130101",
+    "max_date": "20261223",
+    "summary": "rows=3395, range=20130101..20261223, cols=['tradeDate', 'indexCode', 'indexNameCnAll', 'indexNameCn', 'indexNameEnAll', 'indexNameEn']"
+  },
+  {
+    "name": "1b. 中证红利全收益 csiH00922 (ak.stock_zh_index_daily_em)",
+    "status": "FAIL",
+    "elapsed_s": 0.0,
+    "error": "AttributeError: stock_zh_index_daily_em 已在 1.20.44 更名为 index_zh_daily_em，请改用 ak.index_zh_daily_em；参数与返回的列也可能有调整，用 ak.interface_info(\"index_zh_daily_em\") 查看。完整对照见 https://akshare.akfamily.xyz/changelog.html#changelog-rename"
+  },
+  {
+    "name": "1c. 创业板R全收益 sz399606 (ak.stock_zh_index_daily_em)",
+    "status": "FAIL",
+    "elapsed_s": 0.0,
+    "error": "AttributeError: stock_zh_index_daily_em 已在 1.20.44 更名为 index_zh_daily_em，请改用 ak.index_zh_daily_em；参数与返回的列也可能有调整，用 ak.interface_info(\"index_zh_daily_em\") 查看。完整对照见 https://akshare.akfamily.xyz/changelog.html#changelog-rename"
+  },
+  {
+    "name": "1d. 创业板指 sz399006 (ak.stock_zh_index_daily_em)",
+    "status": "FAIL",
+    "elapsed_s": 0.0,
+    "error": "AttributeError: stock_zh_index_daily_em 已在 1.20.44 更名为 index_zh_daily_em，请改用 ak.index_zh_daily_em；参数与返回的列也可能有调整，用 ak.interface_info(\"index_zh_daily_em\") 查看。完整对照见 https://akshare.akfamily.xyz/changelog.html#changelog-rename"
+  },
+  {
+    "name": "1e. 沪深300全收益 H00300 (CSIndex官网API)",
+    "status": "OK",
+    "elapsed_s": 0.93,
+    "rows": 3395,
+    "cols": [
+      "tradeDate",
+      "indexCode",
+      "indexNameCnAll",
+      "indexNameCn",
+      "indexNameEnAll",
+      "indexNameEn",
+      "open",
+      "high",
+      "low",
+      "close"
+    ],
+    "date_col": "tradeDate",
+    "min_date": "20130101",
+    "max_date": "20261223",
+    "summary": "rows=3395, range=20130101..20261223, cols=['tradeDate', 'indexCode', 'indexNameCnAll', 'indexNameCn', 'indexNameEnAll', 'indexNameEn']"
+  },
+  {
+    "name": "1f. 中证500全收益 H00905 (CSIndex官网API)",
+    "status": "OK",
+    "elapsed_s": 0.97,
+    "rows": 3395,
+    "cols": [
+      "tradeDate",
+      "indexCode",
+      "indexNameCnAll",
+      "indexNameCn",
+      "indexNameEnAll",
+      "indexNameEn",
+      "open",
+      "high",
+      "low",
+      "close"
+    ],
+    "date_col": "tradeDate",
+    "min_date": "20130101",
+    "max_date": "20261223",
+    "summary": "rows=3395, range=20130101..20261223, cols=['tradeDate', 'indexCode', 'indexNameCnAll', 'indexNameCn', 'indexNameEnAll', 'indexNameEn']"
+  },
+  {
+    "name": "2a. 韭圈儿估值名称列表 index_value_name_funddb",
+    "status": "FAIL",
+    "elapsed_s": 0.04,
+    "error": "AttributeError: module 'akshare' has no attribute 'index_value_name_funddb'。可用 ak.search(\"关键词\") 查找接口"
+  },
+  {
+    "name": "2b. 中证红利 PE (index_value_hist_funddb)",
+    "status": "FAIL",
+    "elapsed_s": 0.01,
+    "error": "AttributeError: module 'akshare' has no attribute 'index_value_hist_funddb'。可用 ak.search(\"关键词\") 查找接口"
+  },
+  {
+    "name": "2c. 中证红利 股息率 (index_value_hist_funddb)",
+    "status": "FAIL",
+    "elapsed_s": 0.01,
+    "error": "AttributeError: module 'akshare' has no attribute 'index_value_hist_funddb'。可用 ak.search(\"关键词\") 查找接口"
+  },
+  {
+    "name": "2d. 中证全指 PE (index_value_hist_funddb)",
+    "status": "FAIL",
+    "elapsed_s": 0.01,
+    "error": "AttributeError: module 'akshare' has no attribute 'index_value_hist_funddb'。可用 ak.search(\"关键词\") 查找接口"
+  },
+  {
+    "name": "2e. 沪深300 PE (stock_index_pe_lg)",
+    "status": "OK",
+    "elapsed_s": 5.93,
+    "rows": 261,
+    "cols": [
+      "日期",
+      "指数",
+      "等权静态市盈率",
+      "静态市盈率",
+      "静态市盈率中位数",
+      "等权滚动市盈率",
+      "滚动市盈率",
+      "滚动市盈率中位数"
+    ],
+    "date_col": "日期",
+    "min_date": "2005-04-29",
+    "max_date": "2026-12-23",
+    "summary": "rows=261, range=2005-04-29..2026-12-23, cols=['日期', '指数', '等权静态市盈率', '静态市盈率', '静态市盈率中位数', '等权滚动市盈率']"
+  },
+  {
+    "name": "2f. 股债利差 (stock_ebs_lg)",
+    "status": "OK",
+    "elapsed_s": 10.9,
+    "rows": 5271,
+    "cols": [
+      "日期",
+      "沪深300指数",
+      "股债利差",
+      "股债利差均线"
+    ],
+    "date_col": "日期",
+    "min_date": "2005-04-08",
+    "max_date": "2026-12-23",
+    "summary": "rows=5271, range=2005-04-08..2026-12-23, cols=['日期', '沪深300指数', '股债利差', '股债利差均线']"
+  },
+  {
+    "name": "2g. 中证官网估值 stock_zh_index_value_csindex(000922)",
+    "status": "FAIL",
+    "elapsed_s": 0.0,
+    "error": "AttributeError: stock_zh_index_value_csindex 已在 1.20.44 更名为 index_value_csindex，请改用 ak.index_value_csindex；参数与返回的列也可能有调整，用 ak.interface_info(\"index_value_csindex\") 查看。完整对照见 https://akshare.akfamily.xyz/changelog.html#changelog-rename"
+  },
+  {
+    "name": "3. 基金累计净值 161119 易方达中债新综指LOF A (fund_open_fund_info_em)",
+    "status": "OK",
+    "elapsed_s": 0.37,
+    "rows": 3427,
+    "cols": [
+      "净值日期",
+      "累计净值"
+    ],
+    "date_col": "净值日期",
+    "min_date": "2012-11-08",
+    "max_date": "2026-12-22",
+    "summary": "rows=3427, range=2012-11-08..2026-12-22, cols=['净值日期', '累计净值']"
+  },
+  {
+    "name": "3. 基金累计净值 460300 华泰柏瑞沪深300联接A (fund_open_fund_info_em)",
+    "status": "OK",
+    "elapsed_s": 0.31,
+    "rows": 3546,
+    "cols": [
+      "净值日期",
+      "累计净值"
+    ],
+    "date_col": "净值日期",
+    "min_date": "2012-05-29",
+    "max_date": "2026-12-22",
+    "summary": "rows=3546, range=2012-05-29..2026-12-22, cols=['净值日期', '累计净值']"
+  },
+  {
+    "name": "3. 基金累计净值 160119 南方中证500联接A (fund_open_fund_info_em)",
+    "status": "OK",
+    "elapsed_s": 0.26,
+    "rows": 4180,
+    "cols": [
+      "净值日期",
+      "累计净值"
+    ],
+    "date_col": "净值日期",
+    "min_date": "2009-09-25",
+    "max_date": "2026-12-22",
+    "summary": "rows=4180, range=2009-09-25..2026-12-22, cols=['净值日期', '累计净值']"
+  },
+  {
+    "name": "3. 基金累计净值 000216 华安黄金联接A (fund_open_fund_info_em)",
+    "status": "OK",
+    "elapsed_s": 0.33,
+    "rows": 3241,
+    "cols": [
+      "净值日期",
+      "累计净值"
+    ],
+    "date_col": "净值日期",
+    "min_date": "2013-08-22",
+    "max_date": "2026-12-22",
+    "summary": "rows=3241, range=2013-08-22..2026-12-22, cols=['净值日期', '累计净值']"
+  },
+  {
+    "name": "3e. 中债新综合指数 (bond_new_composite_index_cbond)",
+    "status": "OK",
+    "elapsed_s": 1.33,
+    "rows": 6246,
+    "cols": [
+      "date",
+      "value"
+    ],
+    "date_col": "date",
+    "min_date": "2002-01-04",
+    "max_date": "2026-12-23",
+    "summary": "rows=6246, range=2002-01-04..2026-12-23, cols=['date', 'value']"
+  },
+  {
+    "name": "4a. 偏股基金指数 930950 (CSIndex官网API)",
+    "status": "OK",
+    "elapsed_s": 0.91,
+    "rows": 4119,
+    "cols": [
+      "tradeDate",
+      "indexCode",
+      "indexNameCnAll",
+      "indexNameCn",
+      "indexNameEnAll",
+      "indexNameEn",
+      "open",
+      "high",
+      "low",
+      "close"
+    ],
+    "date_col": "tradeDate",
+    "min_date": "20100101",
+    "max_date": "20261222",
+    "summary": "rows=4119, range=20100101..20261222, cols=['tradeDate', 'indexCode', 'indexNameCnAll', 'indexNameCn', 'indexNameEnAll', 'indexNameEn']"
+  },
+  {
+    "name": "4b. 偏股基金指数 csi930950 (stock_zh_index_daily_em)",
+    "status": "FAIL",
+    "elapsed_s": 0.0,
+    "error": "AttributeError: stock_zh_index_daily_em 已在 1.20.44 更名为 index_zh_daily_em，请改用 ak.index_zh_daily_em；参数与返回的列也可能有调整，用 ak.interface_info(\"index_zh_daily_em\") 查看。完整对照见 https://akshare.akfamily.xyz/changelog.html#changelog-rename"
+  },
+  {
+    "name": "5a. 沪深总市值候选: macro_china_stock_market_cap",
+    "status": "OK",
+    "elapsed_s": 0.41,
+    "rows": 228,
+    "cols": [
+      "数据日期",
+      "发行总股本-上海",
+      "发行总股本-深圳",
+      "市价总值-上海",
+      "市价总值-深圳",
+      "成交金额-上海",
+      "成交金额-深圳",
+      "成交量-上海",
+      "成交量-深圳",
+      "A股最高综合股价指数-上海"
+    ],
+    "date_col": "数据日期",
+    "min_date": "2008年01月份",
+    "max_date": "2026年12月份",
+    "summary": "rows=228, range=2008年01月份..2026年12月份, cols=['数据日期', '发行总股本-上海', '发行总股本-深圳', '市价总值-上海', '市价总值-深圳', '成交金额-上海']"
+  },
+  {
+    "name": "5b. 沪深总市值候选: stock_market_pe_lg(上证)",
+    "status": "OK",
+    "elapsed_s": 4.18,
+    "rows": 337,
+    "cols": [
+      "日期",
+      "指数",
+      "平均市盈率"
+    ],
+    "date_col": "日期",
+    "min_date": "1999-01-29",
+    "max_date": "2026-12-23",
+    "summary": "rows=337, range=1999-01-29..2026-12-23, cols=['日期', '指数', '平均市盈率']"
+  },
+  {
+    "name": "5c. 全A PB候选: stock_a_all_pb",
+    "status": "OK",
+    "elapsed_s": 6.22,
+    "rows": 264,
+    "cols": [
+      "date",
+      "middlePB",
+      "equalWeightAveragePB",
+      "close",
+      "quantileInAllHistoryMiddlePB",
+      "quantileInRecent10YearsMiddlePB",
+      "quantileInAllHistoryEqualWeightAveragePB",
+      "quantileInRecent10YearsEqualWeightAveragePB"
+    ],
+    "date_col": "date",
+    "min_date": "2005-01-31",
+    "max_date": "2026-12-23",
+    "summary": "rows=264, range=2005-01-31..2026-12-23, cols=['date', 'middlePB', 'equalWeightAveragePB', 'close', 'quantileInAllHistoryMiddlePB', 'quantileInRecent10YearsMiddlePB']"
+  },
+  {
+    "name": "6. 中证全指 000985 日线与换手率校准 (index_zh_a_hist)",
+    "status": "FAIL",
+    "elapsed_s": 0.0,
+    "error": "AttributeError: index_zh_a_hist 已在 1.20.44 更名为 index_zh_hist_em，请改用 ak.index_zh_hist_em；参数与返回的列也可能有调整，用 ak.interface_info(\"index_zh_hist_em\") 查看。完整对照见 https://akshare.akfamily.xyz/changelog.html#changelog-rename"
+  },
+  {
+    "name": "7a. 申万一级行业清单 sw_index_first_info",
+    "status": "FAIL",
+    "elapsed_s": 0.0,
+    "error": "AttributeError: sw_index_first_info 已在 1.20.45 更名为 index_first_info_sw，请改用 ak.index_first_info_sw；参数与返回的列也可能有调整，用 ak.interface_info(\"index_first_info_sw\") 查看。完整对照见 https://akshare.akfamily.xyz/changelog.html#changelog-rename"
+  },
+  {
+    "name": "7b. 申万银行日线 index_hist_sw(801780)",
+    "status": "OK",
+    "elapsed_s": 2.61,
+    "rows": 3100,
+    "cols": [
+      "代码",
+      "日期",
+      "收盘",
+      "开盘",
+      "最高",
+      "最低",
+      "成交量",
+      "成交额"
+    ],
+    "date_col": "日期",
+    "min_date": "2014-02-21",
+    "max_date": "2026-12-23",
+    "summary": "rows=3100, range=2014-02-21..2026-12-23, cols=['代码', '日期', '收盘', '开盘', '最高', '最低']"
+  },
+  {
+    "name": "7c. 中美国债收益率 bond_zh_us_rate",
+    "status": "FAIL",
+    "elapsed_s": 0.0,
+    "error": "AttributeError: bond_zh_us_rate 已在 1.20.41 更名为 bond_zh_us_yield_em，请改用 ak.bond_zh_us_yield_em；参数与返回的列也可能有调整，用 ak.interface_info(\"bond_zh_us_yield_em\") 查看。完整对照见 https://akshare.akfamily.xyz/changelog.html#changelog-rename"
+  },
+  {
+    "name": "7d. 两融担保比例 stock_margin_account_info",
+    "status": "OK",
+    "elapsed_s": 3.21,
+    "rows": 3455,
+    "cols": [
+      "日期",
+      "融资余额",
+      "融券余额",
+      "融资买入额",
+      "融券卖出额",
+      "证券公司数量",
+      "营业部数量",
+      "个人投资者数量",
+      "机构投资者数量",
+      "参与交易的投资者数量"
+    ],
+    "date_col": "日期",
+    "min_date": "2012-09-27",
+    "max_date": "2026-12-22",
+    "summary": "rows=3455, range=2012-09-27..2026-12-22, cols=['日期', '融资余额', '融券余额', '融资买入额', '融券卖出额', '证券公司数量']"
+  },
+  {
+    "name": "7e. 上金所 Au99.99 spot_hist_sge",
+    "status": "OK",
+    "elapsed_s": 0.52,
+    "rows": 2430,
+    "cols": [
+      "date",
+      "open",
+      "close",
+      "low",
+      "high"
+    ],
+    "date_col": "date",
+    "min_date": "2016-12-19",
+    "max_date": "2026-12-23",
+    "summary": "rows=2430, range=2016-12-19..2026-12-23, cols=['date', 'open', 'close', 'low', 'high']"
+  },
+  {
+    "name": "7f. 上金所 Ag(T+D) spot_hist_sge",
+    "status": "OK",
+    "elapsed_s": 0.43,
+    "rows": 2430,
+    "cols": [
+      "date",
+      "open",
+      "close",
+      "low",
+      "high"
+    ],
+    "date_col": "date",
+    "min_date": "2016-12-16",
+    "max_date": "2026-12-23",
+    "summary": "rows=2430, range=2016-12-16..2026-12-23, cols=['date', 'open', 'close', 'low', 'high']"
+  },
+  {
+    "name": "7g. 恒生科技 HSTECH stock_hk_index_daily_em",
+    "status": "FAIL",
+    "elapsed_s": 0.0,
+    "error": "AttributeError: stock_hk_index_daily_em 已在 1.20.44 更名为 index_hk_daily_em，请改用 ak.index_hk_daily_em；参数与返回的列也可能有调整，用 ak.interface_info(\"index_hk_daily_em\") 查看。完整对照见 https://akshare.akfamily.xyz/changelog.html#changelog-rename"
+  },
+  {
+    "name": "7h. A股新增开户 stock_account_statistics_em",
+    "status": "OK",
+    "elapsed_s": 0.23,
+    "rows": 101,
+    "cols": [
+      "数据日期",
+      "新增投资者-数量",
+      "新增投资者-环比",
+      "新增投资者-同比",
+      "期末投资者-总量",
+      "期末投资者-A股账户",
+      "期末投资者-B股账户",
+      "沪深总市值",
+      "沪深户均市值",
+      "上证指数-收盘"
+    ],
+    "date_col": "数据日期",
+    "min_date": "2015-04",
+    "max_date": "2023-08",
+    "summary": "rows=101, range=2015-04..2023-08, cols=['数据日期', '新增投资者-数量', '新增投资者-环比', '新增投资者-同比', '期末投资者-总量', '期末投资者-A股账户']"
+  }
+]

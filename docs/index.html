@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>懒猫指标监控与策略信号看板</title>
+  <script src="https://cdn.staticfile.net/echarts/5.5.0/echarts.min.js"></script>
+  <script>
+    if (typeof echarts === 'undefined') {
+      document.write('<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"><\/script>');
+    }
+  </script>
+  <style>
+    :root {
+      --bg: #f3f6fa;
+      --card: #ffffff;
+      --surface: #f8fafc;
+      --text: #0f172a;
+      --text-2: #334155;
+      --muted: #64748b;
+      --border: #e5eaf2;
+      --border-soft: #eef2f7;
+      --primary: #2563eb;
+      --primary-soft: #eff6ff;
+
+      --green: #15803d;
+      --green-dot: #16a34a;
+      --green-bg: #ecfdf3;
+      --green-bd: #bbf7d0;
+
+      --yellow: #b45309;
+      --yellow-dot: #d97706;
+      --yellow-bg: #fffbeb;
+      --yellow-bd: #fde68a;
+
+      --red: #b91c1c;
+      --red-dot: #dc2626;
+      --red-bg: #fef2f2;
+      --red-bd: #fecaca;
+
+      --blue: #1d4ed8;
+      --blue-dot: #2563eb;
+      --blue-bg: #eff6ff;
+      --blue-bd: #bfdbfe;
+
+      --purple: #6d28d9;
+      --purple-dot: #7c3aed;
+      --purple-bg: #f5f3ff;
+      --purple-bd: #ddd6fe;
+
+      --neutral: #475569;
+      --neutral-dot: #94a3b8;
+      --neutral-bg: #f1f5f9;
+      --neutral-bd: #e2e8f0;
+
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 6px 20px rgba(15, 23, 42, 0.06);
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 20px 18px 56px;
+    }
+
+    /* 顶部状态栏 */
+    .topbar {
+      background: linear-gradient(135deg, #ffffff 0%, #f8fbff 100%);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+    .title-block h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--text);
+    }
+    .title-block .sub {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 5px;
+      font-variant-numeric: tabular-nums;
+    }
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    /* 统一状态/风格徽章（纯 CSS 圆点，跨平台大小与基线 100% 一致） */
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 26px;
+      padding: 0 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1;
+      white-space: nowrap;
+      border: 1px solid var(--neutral-bd);
+      background: var(--neutral-bg);
+      color: var(--neutral);
+    }
+    .pill .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      background: var(--neutral-dot);
+    }
+    .pill.green  { background: var(--green-bg);  color: var(--green);  border-color: var(--green-bd); }
+    .pill.green .dot  { background: var(--green-dot); }
+    .pill.yellow { background: var(--yellow-bg); color: var(--yellow); border-color: var(--yellow-bd); }
+    .pill.yellow .dot { background: var(--yellow-dot); }
+    .pill.red    { background: var(--red-bg);    color: var(--red);    border-color: var(--red-bd); }
+    .pill.red .dot    { background: var(--red-dot); }
+    .pill.blue   { background: var(--blue-bg);   color: var(--blue);   border-color: var(--blue-bd); }
+    .pill.blue .dot   { background: var(--blue-dot); }
+    .pill.purple { background: var(--purple-bg); color: var(--purple); border-color: var(--purple-bd); }
+    .pill.purple .dot { background: var(--purple-dot); }
+    .pill.neutral { background: var(--neutral-bg); color: var(--neutral); border-color: var(--neutral-bd); }
+    .pill.neutral .dot { background: var(--neutral-dot); }
+
+    /* 标签页导航 */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin: 18px 0 16px;
+      overflow-x: auto;
+      padding: 2px 0 6px;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      height: 36px;
+      padding: 0 15px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.16s ease;
+      box-shadow: var(--shadow-sm);
+    }
+    .tab-btn:hover { border-color: #cbd5e1; color: var(--text); transform: translateY(-1px); }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.24);
+    }
+
+    /* 网格与卡片 */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .card h2 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .card-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .kpi {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 94px;
+    }
+    .kpi .label { font-size: 12px; color: var(--muted); font-weight: 500; }
+    .kpi .val {
+      font-size: 24px;
+      font-weight: 700;
+      margin: 4px 0;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+    }
+    .kpi .hint { font-size: 12px; color: var(--muted); }
+
+    /* 桌面端等高指标表格 */
+    .table-wrap { width: 100%; overflow-x: auto; }
+    table.ind-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      font-size: 13px;
+    }
+    table.ind-table col.col-status { width: 148px; }
+    table.ind-table col.col-name   { width: 250px; }
+    table.ind-table col.col-val    { width: 290px; }
+    table.ind-table col.col-rule   { width: auto; }
+
+    table.ind-table thead th {
+      height: 38px;
+      padding: 0 12px;
+      text-align: left;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    table.ind-table tbody tr {
+      height: 52px;
+      border-bottom: 1px solid var(--border-soft);
+      transition: background 0.12s ease;
+    }
+    table.ind-table tbody tr:last-child { border-bottom: none; }
+    table.ind-table tbody td {
+      height: 52px;
+      padding: 0 12px;
+      vertical-align: middle;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    table.ind-table tbody tr.clickable-row { cursor: pointer; }
+    table.ind-table tbody tr.clickable-row:hover { background: var(--primary-soft); }
+
+    .ind-name-cell {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
+    }
+    .ind-name-text {
+      font-weight: 600;
+      color: var(--text);
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .chart-link {
+      flex-shrink: 0;
+      font-size: 11px;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-weight: 600;
+      opacity: 0.85;
+      transition: opacity 0.12s;
+    }
+    tr.clickable-row:hover .chart-link { opacity: 1; }
+
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-2);
+    }
+    .rule-cell { color: var(--muted); font-size: 12.5px; }
+
+    /* SLA 表格 */
+    table.sla-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    table.sla-table thead th {
+      height: 38px;
+      padding: 0 12px;
+      text-align: left;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    table.sla-table tbody tr {
+      height: 54px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+    table.sla-table tbody td {
+      padding: 8px 12px;
+      vertical-align: middle;
+    }
+
+    /* 手机端指标卡片列表（默认隐藏，<=768px 显示） */
+    .mobile-list { display: none; }
+
+    .chart-box { width: 100%; height: 300px; }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .footer { text-align: center; font-size: 12px; color: var(--muted); margin-top: 28px; }
+
+    /* 策略详情块 */
+    .strat-box {
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      font-size: 13.5px;
+    }
+    .strat-box strong { color: var(--text); }
+
+    /* 历史曲线弹窗 */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.52);
+      backdrop-filter: blur(2px);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: var(--card);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 920px;
+      padding: 20px 22px 18px;
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.25);
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .modal-head h3 {
+      margin: 0;
+      font-size: 17px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .modal-meta {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 6px;
+      line-height: 1.55;
+    }
+    .modal-close {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 8px;
+      width: 32px;
+      height: 32px;
+      font-size: 18px;
+      cursor: pointer;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-close:hover { background: #e2e8f0; }
+    .modal-chart { width: 100%; height: 390px; margin-top: 8px; }
+
+    /* 中等屏幕适配 */
+    @media (max-width: 1024px) {
+      .grid-2 { grid-template-columns: 1fr; }
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    /* 手机端深度适配 */
+    @media (max-width: 768px) {
+      .container { padding: 12px 12px 44px; }
+      .topbar { padding: 14px 16px; border-radius: 14px; }
+      .title-block h1 { font-size: 17px; }
+      .title-block .sub { font-size: 11.5px; }
+      .badges { gap: 6px; }
+      .pill { height: 24px; padding: 0 8px; font-size: 11.5px; }
+
+      .tabs { margin: 12px 0; gap: 6px; }
+      .tab-btn { height: 34px; padding: 0 12px; font-size: 12.5px; }
+
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .kpi { padding: 12px; min-height: 82px; }
+      .kpi .val { font-size: 20px; }
+      .kpi .hint { font-size: 11px; }
+
+      .card { padding: 14px; border-radius: 12px; margin-bottom: 12px; }
+      .card h2 { font-size: 14px; }
+      .chart-box { height: 250px; }
+
+      /* 手机端隐藏桌面宽表，切换为整齐的移动端卡片流 */
+      .table-wrap { display: none; }
+      .mobile-list {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .m-card {
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 12px 13px;
+        background: #ffffff;
+        transition: background 0.12s;
+      }
+      .m-card.clickable-row { cursor: pointer; }
+      .m-card.clickable-row:active { background: var(--primary-soft); }
+      .m-card-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 8px;
+      }
+      .m-card-name {
+        font-size: 13.5px;
+        font-weight: 700;
+        color: var(--text);
+        line-height: 1.3;
+      }
+      .m-card-val {
+        background: var(--surface);
+        border-radius: 8px;
+        padding: 7px 10px;
+        font-size: 12.5px;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        color: var(--text-2);
+        word-break: break-word;
+        margin-bottom: 6px;
+      }
+      .m-card-foot {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+        font-size: 11.5px;
+        color: var(--muted);
+      }
+      .m-card-rule {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      /* 手机端弹窗抽屉化 */
+      .modal-backdrop { padding: 10px; align-items: flex-end; }
+      .modal-box {
+        padding: 16px 14px 14px;
+        border-radius: 16px 16px 12px 12px;
+        max-height: 88vh;
+      }
+      .modal-head h3 { font-size: 15px; }
+      .modal-chart { height: 290px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <div class="title-block">
+        <h1>懒猫指标监控与策略信号看板</h1>
+        <div class="sub" id="subtitle">正在加载最新快照数据...</div>
+      </div>
+      <div class="badges" id="top-badges"></div>
+    </div>
+
+    <div class="tabs" id="tab-bar"></div>
+    <div id="panels"></div>
+
+    <div class="footer">数据仅供参考与个人量化复盘，不构成任何投资建议 · 点击任意指标行可查看历史走势</div>
+  </div>
+
+  <div class="modal-backdrop" id="chart-modal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div>
+          <h3 id="modal-title">指标历史走势</h3>
+          <div class="modal-meta" id="modal-meta"></div>
+        </div>
+        <button class="modal-close" id="modal-close" title="关闭 (Esc)">×</button>
+      </div>
+      <div class="modal-chart" id="modal-chart"></div>
+    </div>
+  </div>
+
+  <script>
+    const LIGHT_TEXT = { green: '机会', yellow: '提醒', red: '警戒', blue: '大盘/成长', purple: '小盘/价值', neutral: '中性' };
+
+    const INDICATOR_INDEX = {};
+    let SERIES_CACHE = null;
+    let MODAL_CHART = null;
+
+    function escHtml(str) {
+      return String(str ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function pillHtml(light, text) {
+      const cls = ['green', 'yellow', 'red', 'blue', 'purple', 'neutral'].includes(light) ? light : 'neutral';
+      const lbl = text || LIGHT_TEXT[cls] || '中性';
+      return `<span class="pill ${cls}"><span class="dot"></span>${escHtml(lbl)}</span>`;
+    }
+
+    async function loadSeriesMap() {
+      if (SERIES_CACHE) return SERIES_CACHE;
+      const resp = await fetch('./data/indicator_series.json?t=' + Date.now());
+      SERIES_CACHE = await resp.json();
+      return SERIES_CACHE;
+    }
+
+    async function openIndicatorModal(indId) {
+      const item = INDICATOR_INDEX[indId];
+      if (!item) return;
+      const modal = document.getElementById('chart-modal');
+      modal.classList.add('open');
+      document.getElementById('modal-title').innerHTML =
+        `${escHtml(item.name)} ${pillHtml(item.light, item.status_text)}`;
+      document.getElementById('modal-meta').textContent =
+        `当前读数: ${item.value} ｜ 规则: ${item.rule}${item.detail ? ' ｜ ' + item.detail : ''}`;
+
+      const chartDom = document.getElementById('modal-chart');
+      if (typeof echarts === 'undefined') {
+        chartDom.innerHTML = '<div style="padding:24px;color:#b91c1c;">ECharts 图表库加载失败</div>';
+        return;
+      }
+      if (!MODAL_CHART) {
+        MODAL_CHART = echarts.init(chartDom);
+      }
+      MODAL_CHART.clear();
+      MODAL_CHART.showLoading({ text: '正在加载历史走势...' });
+
+      try {
+        const allSeries = await loadSeriesMap();
+        const cfg = allSeries[indId];
+        MODAL_CHART.hideLoading();
+        if (!cfg || !cfg.dates || !cfg.dates.length) {
+          MODAL_CHART.setOption({ title: { text: '暂无该指标的历史序列数据', left: 'center', top: 'center', textStyle: { color: '#64748b', fontSize: 14 } } });
+          return;
+        }
+        const unit = cfg.unit || '';
+        const isMobile = window.innerWidth <= 768;
+        const markLineData = (cfg.mark_lines || []).map(ml => ({
+          yAxis: ml.y,
+          name: ml.name,
+          lineStyle: { color: ml.color || '#94a3b8', type: 'dashed', width: 1.3 },
+          label: { formatter: ml.name, position: 'insideEndTop', color: ml.color || '#475569', fontSize: 11 }
+        }));
+
+        const echartSeries = cfg.series.map((s, i) => ({
+          name: s.name,
+          type: 'line',
+          showSymbol: false,
+          connectNulls: true,
+          data: s.data,
+          itemStyle: s.color ? { color: s.color } : undefined,
+          lineStyle: { width: i === 0 ? 2 : 1.5, type: s.dashed ? 'dashed' : 'solid' },
+          areaStyle: cfg.series.length === 1 ? { color: 'rgba(37, 99, 235, 0.08)' } : undefined,
+          markLine: i === 0 && markLineData.length ? { symbol: 'none', silent: true, data: markLineData } : undefined
+        }));
+
+        MODAL_CHART.setOption({
+          tooltip: {
+            trigger: 'axis',
+            valueFormatter: v => (v == null ? '-' : `${v}${unit}`)
+          },
+          legend: { top: 0, type: 'scroll', textStyle: { fontSize: 12, color: '#475569' } },
+          grid: { left: isMobile ? 44 : 54, right: isMobile ? 12 : 22, top: 36, bottom: 56 },
+          xAxis: { type: 'category', data: cfg.dates, axisLabel: { fontSize: 11, color: '#64748b' } },
+          yAxis: {
+            type: 'value',
+            scale: true,
+            axisLabel: { formatter: `{value}${unit}`, fontSize: 11, color: '#64748b' },
+            splitLine: { lineStyle: { color: '#eef2f7' } }
+          },
+          dataZoom: [
+            { type: 'inside', start: 0, end: 100 },
+            { type: 'slider', height: 20, bottom: 8, start: 0, end: 100 }
+          ],
+          series: echartSeries
+        });
+        MODAL_CHART.resize();
+      } catch (err) {
+        MODAL_CHART.hideLoading();
+        chartDom.innerHTML = '<div style="padding:24px;color:#b91c1c;">加载历史走势失败: ' + err + '</div>';
+      }
+    }
+
+    function closeIndicatorModal() {
+      document.getElementById('chart-modal').classList.remove('open');
+    }
+
+    document.getElementById('modal-close').addEventListener('click', closeIndicatorModal);
+    document.getElementById('chart-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'chart-modal') closeIndicatorModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeIndicatorModal();
+    });
+
+    function renderIndicatorBlock(items) {
+      if (!items || !items.length) return '<div style="color:#64748b;font-size:13px;">暂无数据</div>';
+
+      const desktopRows = items.map(it => {
+        if (it.id) INDICATOR_INDEX[it.id] = it;
+        const clickAttr = it.id ? `class="clickable-row" data-ind-id="${escHtml(it.id)}" title="点击查看历史走势"` : '';
+        const ruleFull = it.detail ? `${it.rule} · ${it.detail}` : it.rule;
+        return `
+          <tr ${clickAttr}>
+            <td>${pillHtml(it.light, it.status_text)}</td>
+            <td>
+              <div class="ind-name-cell">
+                <span class="ind-name-text" title="${escHtml(it.name)}">${escHtml(it.name)}</span>
+                ${it.id ? '<span class="chart-link">走势</span>' : ''}
+              </div>
+            </td>
+            <td class="mono" title="${escHtml(it.value)}">${escHtml(it.value)}</td>
+            <td class="rule-cell" title="${escHtml(ruleFull)}">${escHtml(ruleFull)}</td>
+          </tr>
+        `;
+      }).join('');
+
+      const mobileCards = items.map(it => {
+        const clickAttr = it.id ? `class="m-card clickable-row" data-ind-id="${escHtml(it.id)}"` : 'class="m-card"';
+        const ruleFull = it.detail ? `${it.rule} · ${it.detail}` : it.rule;
+        return `
+          <div ${clickAttr}>
+            <div class="m-card-top">
+              <div class="m-card-name">${escHtml(it.name)}</div>
+              ${pillHtml(it.light, it.status_text)}
+            </div>
+            <div class="m-card-val">${escHtml(it.value)}</div>
+            <div class="m-card-foot">
+              <span class="m-card-rule">${escHtml(ruleFull)}</span>
+              ${it.id ? '<span class="chart-link">看走势 ›</span>' : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <div class="table-wrap">
+          <table class="ind-table">
+            <colgroup>
+              <col class="col-status" />
+              <col class="col-name" />
+              <col class="col-val" />
+              <col class="col-rule" />
+            </colgroup>
+            <thead>
+              <tr>
+                <th>状态 / 风格</th>
+                <th>指标（点击看曲线）</th>
+                <th>当前读数</th>
+                <th>判定规则与说明</th>
+              </tr>
+            </thead>
+            <tbody>${desktopRows}</tbody>
+          </table>
+        </div>
+        <div class="mobile-list">${mobileCards}</div>
+      `;
+    }
+
+    function initDashboard(snap) {
+      const cal = snap.calendar;
+      const temp = snap.funnel.temperature;
+      const sla = snap.sla;
+
+      document.getElementById('subtitle').textContent =
+        `交易日 ${cal.trade_date} · 更新 ${cal.checked_at} · 住户存款 ${temp.deposit_last_month || '-'}（距今 ${temp.deposit_days_ago ?? '-'} 天）`;
+
+      const t4 = temp.temp_4f;
+      const tCls = t4 < 30 ? 'green' : (t4 > 70 ? 'red' : 'yellow');
+      const badges = [
+        pillHtml(cal.is_month_end ? 'red' : 'blue', cal.is_month_end ? '正式月末调仓日' : `距调仓 ${cal.trade_days_to_month_end} 交易日`),
+        pillHtml(tCls, `水温 ${t4}° · ${temp.zone}`),
+        pillHtml('neutral', `去ERP ${temp.temp_3f_ex_erp}°`),
+        pillHtml(sla.t0_all_fresh ? 'green' : 'red', sla.t0_all_fresh ? 'T+0 数据正常' : '部分数据滞后')
+      ];
+      document.getElementById('top-badges').innerHTML = badges.join('');
+
+      const tabs = [{ id: 'funnel', label: '四层漏斗总览' }];
+      snap.strategies.forEach((s, idx) => tabs.push({ id: `strat_${idx}`, label: s.name }));
+      tabs.push({ id: 'sla', label: '数据健康度' });
+
+      const tabBar = document.getElementById('tab-bar');
+      const panels = document.getElementById('panels');
+
+      tabBar.innerHTML = tabs.map((t, i) => `<button class="tab-btn ${i === 0 ? 'active' : ''}" data-tab="${t.id}">${escHtml(t.label)}</button>`).join('');
+
+      const redCnt = snap.funnel.alerts.filter(a => a.light === 'red').length;
+      const yelCnt = snap.funnel.alerts.filter(a => a.light === 'yellow').length;
+      const grnCnt = snap.funnel.alerts.filter(a => a.light === 'green').length;
+
+      const funnelHtml = `
+        <div class="panel active" id="panel-funnel">
+          <div class="grid-4" style="margin-bottom:16px;">
+            <div class="kpi"><div class="label">大周期综合水温 (4因子)</div><div class="val">${temp.temp_4f ?? '-'}°</div><div class="hint">${escHtml(temp.zone)}</div></div>
+            <div class="kpi"><div class="label">去 ERP 对照水温 (3因子)</div><div class="val">${temp.temp_3f_ex_erp ?? '-'}°</div><div class="hint">规避低利率 ERP 钝化</div></div>
+            <div class="kpi"><div class="label">红绿灯触发数</div><div class="val">${snap.funnel.alerts.length} 项</div><div class="hint">警戒 ${redCnt} · 提醒 ${yelCnt} · 机会 ${grnCnt}</div></div>
+            <div class="kpi"><div class="label">独立量化策略</div><div class="val">${snap.strategies.length} 套</div><div class="hint">${cal.is_month_end ? '今日输出正式调仓指令' : '今日为月中滚动预演'}</div></div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-head">
+                <h2>大周期水温历史走势（2016–至今）</h2>
+                <span class="card-sub">&lt;30° 低估进攻 · 30–70° 震荡 · &gt;70° 高估防守</span>
+              </div>
+              <div class="chart-box" id="chart-temp"></div>
+            </div>
+            <div class="card">
+              <div class="card-head">
+                <h2>申万一级行业成交额占比 Top 10</h2>
+                <span class="card-sub">电子≥25% 或 电子+通信≥40% 警戒</span>
+              </div>
+              <div class="chart-box" id="chart-sw"></div>
+            </div>
+          </div>
+
+          <div class="card"><div class="card-head"><h2>L1 大周期定水位（四大金刚）</h2><span class="card-sub">点击任意行查看历史曲线</span></div>${renderIndicatorBlock(snap.funnel.l1)}</div>
+          <div class="card"><div class="card-head"><h2>L2 中短期管节奏（出清 / 右侧 / 乖离 / 回撤）</h2><span class="card-sub">点击任意行查看历史曲线</span></div>${renderIndicatorBlock(snap.funnel.l2)}</div>
+          <div class="card"><div class="card-head"><h2>L3 风格切换与赛道拥挤度</h2><span class="card-sub">点击任意行查看历史曲线</span></div>${renderIndicatorBlock(snap.funnel.l3)}</div>
+          <div class="card"><div class="card-head"><h2>跨资产与情绪辅佐</h2><span class="card-sub">点击任意行查看历史曲线</span></div>${renderIndicatorBlock(snap.funnel.cross_asset)}</div>
+        </div>
+      `;
+
+      const stratHtml = snap.strategies.map((s, idx) => `
+        <div class="panel" id="panel-strat_${idx}">
+          <div class="grid-4" style="margin-bottom:16px;">
+            <div class="kpi"><div class="label">当前状态</div><div class="val" style="font-size:17px;">${escHtml(s.status_label)}</div><div class="hint">信号日 ${escHtml(s.signal_date)}</div></div>
+            <div class="kpi"><div class="label">历史年化收益</div><div class="val">${(s.metrics.cagr * 100).toFixed(2)}%</div><div class="hint">夏普 ${s.metrics.sharpe} · 卡玛 ${s.metrics.calmar}</div></div>
+            <div class="kpi"><div class="label">历史最大回撤</div><div class="val">${(s.metrics.max_dd * 100).toFixed(2)}%</div><div class="hint">月胜率 ${(s.metrics.monthly_win_rate * 100).toFixed(1)}%</div></div>
+            <div class="kpi"><div class="label">相对上期变动 Δ</div><div class="val" style="font-size:14.5px;line-height:1.35;">${escHtml(s.delta_summary)}</div><div class="hint">微调 &lt;1% 可忽略</div></div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h2>当前目标仓位与场内 ETF 映射</h2></div>
+            <div class="strat-box"><strong>目标配置：</strong>${escHtml(s.target_summary)}</div>
+            <div class="strat-box" style="color:var(--text-2);font-size:13px;"><strong>核心判定因子：</strong>${escHtml(s.factor_summary)}</div>
+            ${s.extra_note ? `<div style="color:var(--yellow);font-size:12px;margin-top:6px;">提示：${escHtml(s.extra_note)}</div>` : ''}
+          </div>
+          <div class="card">
+            <div class="card-head"><h2>历史净值曲线</h2><span class="card-sub">${s.metrics.start_date} ~ ${s.metrics.end_date}</span></div>
+            <div class="chart-box" id="chart-strat-${idx}"></div>
+          </div>
+        </div>
+      `).join('');
+
+      const slaDesktopRows = sla.items.map(h => `
+        <tr>
+          <td><strong>${escHtml(h.label || h.key)}</strong><div class="mono" style="font-size:11px;color:var(--muted);">${escHtml(h.key)}</div></td>
+          <td style="color:var(--text-2);">${escHtml(h.source)}</td>
+          <td>${pillHtml('neutral', h.sla)}</td>
+          <td>${pillHtml(h.status === 'OK' ? 'green' : (h.status === 'LAGGING' ? 'yellow' : 'red'), h.status)}</td>
+          <td class="mono">${escHtml(h.last_date || '-')}</td>
+          <td class="mono">${h.rows}</td>
+          <td style="font-size:12px;color:var(--red);">${escHtml(h.error || '')}</td>
+        </tr>
+      `).join('');
+
+      const slaMobileCards = sla.items.map(h => `
+        <div class="m-card">
+          <div class="m-card-top">
+            <div class="m-card-name">${escHtml(h.label || h.key)}</div>
+            ${pillHtml(h.status === 'OK' ? 'green' : (h.status === 'LAGGING' ? 'yellow' : 'red'), h.status)}
+          </div>
+          <div class="m-card-val">最新: ${escHtml(h.last_date || '-')} · SLA: ${escHtml(h.sla)} · ${h.rows} 条</div>
+          <div class="m-card-foot">
+            <span class="mono">${escHtml(h.key)}</span>
+            <span>${escHtml(h.source)}</span>
+          </div>
+        </div>
+      `).join('');
+
+      const slaHtml = `
+        <div class="panel" id="panel-sla">
+          <div class="card">
+            <div class="card-head">
+              <h2>分级数据新鲜度与 SLA 审计</h2>
+              <span class="card-sub">T+0 = ${sla.latest_trade_date} · T+1 = ${sla.prev_trade_date}</span>
+            </div>
+            <div class="table-wrap">
+              <table class="sla-table">
+                <thead><tr><th>数据名称与用途</th><th>数据源</th><th>SLA</th><th>状态</th><th>最新日期</th><th>记录数</th><th>异常日志</th></tr></thead>
+                <tbody>${slaDesktopRows}</tbody>
+              </table>
+            </div>
+            <div class="mobile-list">${slaMobileCards}</div>
+          </div>
+        </div>
+      `;
+
+      panels.innerHTML = funnelHtml + stratHtml + slaHtml;
+
+      const chartInstances = {};
+      function renderChartsFor(tabId) {
+        if (typeof echarts === 'undefined') return;
+        const isMobile = window.innerWidth <= 768;
+        if (tabId === 'funnel') {
+          if (!chartInstances.temp && temp.history && temp.history.length) {
+            const c = echarts.init(document.getElementById('chart-temp'));
+            c.setOption({
+              tooltip: { trigger: 'axis', valueFormatter: v => (v == null ? '-' : `${v}°`) },
+              legend: {
+                data: ['4因子综合水温', '去ERP 3因子水温'],
+                top: 0,
+                right: 4,
+                itemWidth: 16,
+                itemHeight: 8,
+                textStyle: { fontSize: 11.5, color: '#475569' }
+              },
+              grid: { left: 40, right: 14, top: 32, bottom: 46 },
+              xAxis: { type: 'category', data: temp.history.map(x => x.date), axisLabel: { color: '#64748b', fontSize: 11 } },
+              yAxis: {
+                type: 'value',
+                min: 0,
+                max: 100,
+                interval: 20,
+                axisLabel: { formatter: '{value}°', color: '#64748b', fontSize: 11 },
+                splitLine: { lineStyle: { color: '#eef2f7' } }
+              },
+              dataZoom: [
+                { type: 'inside', start: 0, end: 100 },
+                { type: 'slider', height: 18, bottom: 6, start: 0, end: 100 }
+              ],
+              series: [
+                {
+                  name: '4因子综合水温',
+                  type: 'line',
+                  smooth: 0.25,
+                  showSymbol: false,
+                  data: temp.history.map(x => x.temp_4f),
+                  itemStyle: { color: '#2563eb' },
+                  lineStyle: { width: 2.2 },
+                  areaStyle: {
+                    color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+                      { offset: 0, color: 'rgba(37, 99, 235, 0.14)' },
+                      { offset: 1, color: 'rgba(37, 99, 235, 0.01)' }
+                    ])
+                  },
+                  markLine: {
+                    symbol: 'none',
+                    silent: true,
+                    data: [
+                      { yAxis: 70, lineStyle: { color: '#dc2626', type: 'dashed', width: 1.2 }, label: { formatter: '高估 70°', position: 'insideEndTop', color: '#b91c1c', fontSize: 11 } },
+                      { yAxis: 30, lineStyle: { color: '#16a34a', type: 'dashed', width: 1.2 }, label: { formatter: '低估 30°', position: 'insideEndBottom', color: '#15803d', fontSize: 11 } }
+                    ]
+                  },
+                  markArea: {
+                    silent: true,
+                    data: [
+                      [{ yAxis: 70, itemStyle: { color: 'rgba(220, 38, 38, 0.055)' } }, { yAxis: 100 }],
+                      [{ yAxis: 0, itemStyle: { color: 'rgba(22, 163, 74, 0.055)' } }, { yAxis: 30 }]
+                    ]
+                  }
+                },
+                {
+                  name: '去ERP 3因子水温',
+                  type: 'line',
+                  smooth: 0.25,
+                  showSymbol: false,
+                  lineStyle: { width: 1.8, type: 'dashed' },
+                  data: temp.history.map(x => x.temp_3f),
+                  itemStyle: { color: '#ea580c' }
+                }
+              ]
+            });
+            chartInstances.temp = c;
+          }
+          if (!chartInstances.sw && snap.funnel.sw_top10 && snap.funnel.sw_top10.length) {
+            const c = echarts.init(document.getElementById('chart-sw'));
+            const top = [...snap.funnel.sw_top10].reverse();
+            c.setOption({
+              tooltip: { trigger: 'axis', valueFormatter: v => v + '%' },
+              grid: { left: isMobile ? 64 : 74, right: 24, top: 10, bottom: 24 },
+              xAxis: { type: 'value', axisLabel: { formatter: '{value}%', color: '#64748b', fontSize: 11 }, splitLine: { lineStyle: { color: '#eef2f7' } } },
+              yAxis: { type: 'category', data: top.map(x => x.name), axisLabel: { color: '#334155', fontSize: 12 } },
+              series: [{ type: 'bar', barMaxWidth: 18, data: top.map(x => x.pct), itemStyle: { color: '#3b82f6', borderRadius: [0, 5, 5, 0] } }]
+            });
+            chartInstances.sw = c;
+          }
+        } else if (tabId.startsWith('strat_')) {
+          const idx = Number(tabId.split('_')[1]);
+          const key = `strat_${idx}`;
+          const s = snap.strategies[idx];
+          if (!chartInstances[key] && s && s.nav_curve && s.nav_curve.length) {
+            const c = echarts.init(document.getElementById(`chart-strat-${idx}`));
+            c.setOption({
+              tooltip: { trigger: 'axis' },
+              grid: { left: 46, right: 16, top: 18, bottom: 44 },
+              xAxis: { type: 'category', data: s.nav_curve.map(x => x.date), axisLabel: { color: '#64748b', fontSize: 11 } },
+              yAxis: { type: 'value', scale: true, axisLabel: { color: '#64748b', fontSize: 11 }, splitLine: { lineStyle: { color: '#eef2f7' } } },
+              dataZoom: [{ type: 'inside' }, { type: 'slider', height: 18, bottom: 6 }],
+              series: [{ name: s.name, type: 'line', showSymbol: false, data: s.nav_curve.map(x => x.nav), itemStyle: { color: '#2563eb' }, lineStyle: { width: 2 }, areaStyle: { color: 'rgba(37, 99, 235, 0.08)' } }]
+            });
+            chartInstances[key] = c;
+          }
+        }
+        Object.values(chartInstances).forEach(c => c.resize());
+      }
+
+      tabBar.addEventListener('click', (e) => {
+        const btn = e.target.closest('.tab-btn');
+        if (!btn) return;
+        const tid = btn.dataset.tab;
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b === btn));
+        document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === `panel-${tid}`));
+        renderChartsFor(tid);
+      });
+
+      panels.addEventListener('click', (e) => {
+        const row = e.target.closest('.clickable-row');
+        if (row && row.dataset.indId) {
+          openIndicatorModal(row.dataset.indId);
+        }
+      });
+
+      renderChartsFor('funnel');
+      window.addEventListener('resize', () => {
+        Object.values(chartInstances).forEach(c => c.resize());
+        if (MODAL_CHART) MODAL_CHART.resize();
+      });
+    }
+
+    fetch('./data/latest_snapshot.json?t=' + Date.now())
+      .then(r => r.json())
+      .then(initDashboard)
+      .catch(err => {
+        document.getElementById('subtitle').textContent = '加载 latest_snapshot.json 失败：' + err;
+      });
+  </script>
+</body>
+</html>

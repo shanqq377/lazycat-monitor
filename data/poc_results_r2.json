@@ -1,0 +1,289 @@
+[
+  {
+    "name": "1. 交易日历 calendar_trade_date_hist_sina",
+    "status": "OK",
+    "elapsed_s": 0.36,
+    "rows": 8797,
+    "cols": [
+      "trade_date"
+    ],
+    "date_col": "trade_date",
+    "min_date": "1990-12-19",
+    "max_date": "2026-12-31",
+    "summary": "rows=8797, range=1990-12-19..2026-12-31, cols=['trade_date']"
+  },
+  {
+    "name": "2a. 创业板R sz399606 (index_zh_daily_em)",
+    "status": "FAIL",
+    "elapsed_s": 1.32,
+    "error": "Push2RateLimitError: 东方财富 push2 行情服务器断开了连接，通常是短时间内请求过多，当前 IP 被临时限流。首次限流一般约 5 分钟后恢复，反复触发后可能需要 40 分钟以上；等待期间不要重复调用东方财富的行情接口，否则会延长限流。"
+  },
+  {
+    "name": "2b. 创业板指 sz399006 (index_zh_daily_em)",
+    "status": "FAIL",
+    "elapsed_s": 1.29,
+    "error": "Push2RateLimitError: 东方财富 push2 行情服务器断开了连接，通常是短时间内请求过多，当前 IP 被临时限流。首次限流一般约 5 分钟后恢复，反复触发后可能需要 40 分钟以上；等待期间不要重复调用东方财富的行情接口，否则会延长限流。"
+  },
+  {
+    "name": "2c. 中证红利全收益 csiH00922 (index_zh_daily_em)",
+    "status": "FAIL",
+    "elapsed_s": 1.26,
+    "error": "Push2RateLimitError: 东方财富 push2 行情服务器断开了连接，通常是短时间内请求过多，当前 IP 被临时限流。首次限流一般约 5 分钟后恢复，反复触发后可能需要 40 分钟以上；等待期间不要重复调用东方财富的行情接口，否则会延长限流。"
+  },
+  {
+    "name": "2d. 偏股基金指数 csi930950 (index_zh_daily_em)",
+    "status": "FAIL",
+    "elapsed_s": 1.25,
+    "error": "Push2RateLimitError: 东方财富 push2 行情服务器断开了连接，通常是短时间内请求过多，当前 IP 被临时限流。首次限流一般约 5 分钟后恢复，反复触发后可能需要 40 分钟以上；等待期间不要重复调用东方财富的行情接口，否则会延长限流。"
+  },
+  {
+    "name": "2e. CSIndex H00922 全部字段检查",
+    "status": "OK",
+    "elapsed_s": 0.2,
+    "rows": 17,
+    "cols": [
+      "tradeDate",
+      "indexCode",
+      "indexNameCnAll",
+      "indexNameCn",
+      "indexNameEnAll",
+      "indexNameEn",
+      "open",
+      "high",
+      "low",
+      "close",
+      "change",
+      "changePct"
+    ],
+    "date_col": "tradeDate",
+    "min_date": "20261201",
+    "max_date": "20261223",
+    "summary": "cols=['tradeDate', 'indexCode', 'indexNameCnAll', 'indexNameCn', 'indexNameEnAll', 'indexNameEn', 'open', 'high', 'low', 'close', 'change', 'changePct', 'tradingVol', 'tradingValue', 'consNumber', 'peg']",
+    "all_cols": [
+      "tradeDate",
+      "indexCode",
+      "indexNameCnAll",
+      "indexNameCn",
+      "indexNameEnAll",
+      "indexNameEn",
+      "open",
+      "high",
+      "low",
+      "close",
+      "change",
+      "changePct",
+      "tradingVol",
+      "tradingValue",
+      "consNumber",
+      "peg"
+    ],
+    "latest_sample": {
+      "tradeDate": "20261223",
+      "indexCode": "H00922",
+      "indexNameCnAll": "中证红利全收益指数",
+      "indexNameCn": "中红收益",
+      "indexNameEnAll": "CSI Dividend Total Return Index",
+      "indexNameEn": "CSI Dividend TRI",
+      "open": null,
+      "high": null,
+      "low": null,
+      "close": 12221.27,
+      "change": 62.8,
+      "changePct": 0.52,
+      "tradingVol": 4840464130.0,
+      "tradingValue": 514.48,
+      "consNumber": 100.0,
+      "peg": 9.13
+    }
+  },
+  {
+    "name": "3a. 中证官网估值 000922 (index_value_csindex)",
+    "status": "OK",
+    "elapsed_s": 0.32,
+    "rows": 20,
+    "cols": [
+      "日期",
+      "指数代码",
+      "指数中文全称",
+      "指数中文简称",
+      "指数英文全称",
+      "指数英文简称",
+      "市盈率1",
+      "市盈率2",
+      "股息率1",
+      "股息率2"
+    ],
+    "date_col": "日期",
+    "min_date": "2026-11-25",
+    "max_date": "2026-12-22",
+    "summary": "rows=20, range=2026-11-25..2026-12-22, cols=['日期', '指数代码', '指数中文全称', '指数中文简称', '指数英文全称', '指数英文简称']"
+  },
+  {
+    "name": "3b. 中证官网估值 000985 (index_value_csindex)",
+    "status": "OK",
+    "elapsed_s": 0.12,
+    "rows": 20,
+    "cols": [
+      "日期",
+      "指数代码",
+      "指数中文全称",
+      "指数中文简称",
+      "指数英文全称",
+      "指数英文简称",
+      "市盈率1",
+      "市盈率2",
+      "股息率1",
+      "股息率2"
+    ],
+    "date_col": "日期",
+    "min_date": "2026-11-25",
+    "max_date": "2026-12-22",
+    "summary": "rows=20, range=2026-11-25..2026-12-22, cols=['日期', '指数代码', '指数中文全称', '指数中文简称', '指数英文全称', '指数英文简称']"
+  },
+  {
+    "name": "3c. 中证官网估值 000300 (index_value_csindex)",
+    "status": "OK",
+    "elapsed_s": 1.26,
+    "rows": 20,
+    "cols": [
+      "日期",
+      "指数代码",
+      "指数中文全称",
+      "指数中文简称",
+      "指数英文全称",
+      "指数英文简称",
+      "市盈率1",
+      "市盈率2",
+      "股息率1",
+      "股息率2"
+    ],
+    "date_col": "日期",
+    "min_date": "2026-11-25",
+    "max_date": "2026-12-22",
+    "summary": "rows=20, range=2026-11-25..2026-12-22, cols=['日期', '指数代码', '指数中文全称', '指数中文简称', '指数英文全称', '指数英文简称']"
+  },
+  {
+    "name": "3d. ak.search 探测估值/开户/存款接口",
+    "status": "OK",
+    "elapsed_s": 0.1,
+    "found": {
+      "估值": "                                 接口名           类目  ...  有无文档  匹配分\n0           stock_zh_valuation_baidu        stock  ...  True  7.5\n1   stock_zh_valuation_comparison_em        stock  ...  True  7.5\n2                     stock_value_em        stock  ...  True  7.5\n3           stock_hk_valuation_baidu",
+      "市盈率": "                                 接口名     类目  ...  有无文档   匹配分\n0                  stock_index_pe_lg  stock  ...  True  10.5\n1                 stock_market_pe_lg  stock  ...  True  10.5\n2     stock_industry_pe_ratio_cninfo  stock  ...  True  10.5\n3                    stock_a_ttm_lyr  stock  ...  True  ",
+      "股息": "                                   接口名     类目  ...  有无文档   匹配分\n0                       stock_a_gxl_lg  stock  ...  True  10.5\n1                      stock_hk_gxl_lg  stock  ...  True  10.5\n2              stock_hk_indicator_eniu  stock  ...  True   7.5\n3                        stock_fhps_em  stock  .",
+      "红利": "Empty DataFrame\nColumns: [接口名, 类目, 描述, 有无文档, 匹配分]\nIndex: []",
+      "开户": "Empty DataFrame\nColumns: [接口名, 类目, 描述, 有无文档, 匹配分]\nIndex: []",
+      "存款": "                                     接口名     类目  ...  有无文档   匹配分\n0            macro_china_rmb_deposit_ths  macro  ...  True  10.5\n1                    macro_china_deposit  macro  ...  True   7.5\n2  macro_china_reserve_requirement_ratio  macro  ...  True   7.5\n3                  macro_china_insurance",
+      "funddb": "Empty DataFrame\nColumns: [接口名, 类目, 描述, 有无文档, 匹配分]\nIndex: []"
+    },
+    "summary": "keys=['估值', '市盈率', '股息', '红利', '开户', '存款', 'funddb']"
+  },
+  {
+    "name": "4. 中证全指 000985 换手率校准 (index_zh_hist_em)",
+    "status": "FAIL",
+    "elapsed_s": 1.11,
+    "error": "Push2RateLimitError: 东方财富 push2 行情服务器断开了连接，通常是短时间内请求过多，当前 IP 被临时限流。首次限流一般约 5 分钟后恢复，反复触发后可能需要 40 分钟以上；等待期间不要重复调用东方财富的行情接口，否则会延长限流。"
+  },
+  {
+    "name": "5. 申万一级行业清单 (index_first_info_sw)",
+    "status": "OK",
+    "elapsed_s": 2.4,
+    "rows": 31,
+    "cols": [
+      "行业代码",
+      "行业名称",
+      "成份个数",
+      "静态市盈率",
+      "TTM(滚动)市盈率",
+      "市净率",
+      "静态股息率"
+    ],
+    "date_col": null,
+    "min_date": null,
+    "max_date": null,
+    "summary": "rows=31, range=None..None, cols=['行业代码', '行业名称', '成份个数', '静态市盈率', 'TTM(滚动)市盈率', '市净率']"
+  },
+  {
+    "name": "6. 中美国债收益率 (bond_zh_us_yield_em)",
+    "status": "OK",
+    "elapsed_s": 1.49,
+    "rows": 3190,
+    "cols": [
+      "日期",
+      "中国国债收益率2年",
+      "中国国债收益率5年",
+      "中国国债收益率10年",
+      "中国国债收益率30年",
+      "中国国债收益率10年-2年",
+      "中国GDP年增率",
+      "美国国债收益率2年",
+      "美国国债收益率5年",
+      "美国国债收益率10年",
+      "美国国债收益率30年",
+      "美国国债收益率10年-2年"
+    ],
+    "date_col": "日期",
+    "min_date": "2015-01-02",
+    "max_date": "2026-12-23",
+    "summary": "rows=3190, range=2015-01-02..2026-12-23, cols=['日期', '中国国债收益率2年', '中国国债收益率5年', '中国国债收益率10年', '中国国债收益率30年', '中国国债收益率10年-2年']"
+  },
+  {
+    "name": "7. 恒生科技 HSTECH (index_hk_daily_em)",
+    "status": "FAIL",
+    "elapsed_s": 1.16,
+    "error": "Push2RateLimitError: 东方财富 push2 行情服务器断开了连接，通常是短时间内请求过多，当前 IP 被临时限流。首次限流一般约 5 分钟后恢复，反复触发后可能需要 40 分钟以上；等待期间不要重复调用东方财富的行情接口，否则会延长限流。"
+  },
+  {
+    "name": "8. 两融全部字段核查 (stock_margin_account_info)",
+    "status": "OK",
+    "elapsed_s": 2.33,
+    "rows": 3455,
+    "cols": [
+      "日期",
+      "融资余额",
+      "融券余额",
+      "融资买入额",
+      "融券卖出额",
+      "证券公司数量",
+      "营业部数量",
+      "个人投资者数量",
+      "机构投资者数量",
+      "参与交易的投资者数量",
+      "有融资融券负债的投资者数量",
+      "担保物总价值"
+    ],
+    "date_col": "日期",
+    "min_date": "2012-09-27",
+    "max_date": "2026-12-22",
+    "summary": "cols=['日期', '融资余额', '融券余额', '融资买入额', '融券卖出额', '证券公司数量', '营业部数量', '个人投资者数量', '机构投资者数量', '参与交易的投资者数量', '有融资融券负债的投资者数量', '担保物总价值', '平均维持担保比例']",
+    "all_cols": [
+      "日期",
+      "融资余额",
+      "融券余额",
+      "融资买入额",
+      "融券卖出额",
+      "证券公司数量",
+      "营业部数量",
+      "个人投资者数量",
+      "机构投资者数量",
+      "参与交易的投资者数量",
+      "有融资融券负债的投资者数量",
+      "担保物总价值",
+      "平均维持担保比例"
+    ],
+    "latest": {
+      "日期": "2026-12-22",
+      "融资余额": 21941.27928411,
+      "融券余额": 290.01585398,
+      "融资买入额": 1388.56947941,
+      "融券卖出额": 13.297537,
+      "证券公司数量": 96,
+      "营业部数量": 11657,
+      "个人投资者数量": 850.8811,
+      "机构投资者数量": 53528.0,
+      "参与交易的投资者数量": 378754.0,
+      "有融资融券负债的投资者数量": 1974327.0,
+      "担保物总价值": 65976.39169085,
+      "平均维持担保比例": 251.2833
+    }
+  }
+]
