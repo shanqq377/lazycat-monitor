@@ -3,7 +3,7 @@
 
 system:
   timezone: "Asia/Shanghai"
-  mail_mode: "daily" # daily: 每交易日发送 | smart: 仅调仓日/周五/告警/异常发送
+  mail_mode: "smart" # daily: 每交易日发送 | smart: 仅调仓日/周五/告警/异常发送
   min_rebalance_delta: 0.01 # 仓位变动绝对值 < 1% 时标注“微调可忽略”
 
 sla:
