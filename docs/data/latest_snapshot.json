@@ -1,17 +1,34 @@
 {
   "calendar": {
-    "trade_date": "2026-12-28",
+    "trade_date": "2026-12-29",
     "is_month_end": false,
     "is_quarter_end": false,
     "is_month_start": false,
-    "trade_days_to_month_end": 3,
-    "checked_at": "2026-12-28T23:27:58"
+    "trade_days_to_month_end": 2,
+    "checked_at": "2026-12-29T07:32:21"
   },
   "sla": {
-    "latest_trade_date": "2026-12-28",
-    "prev_trade_date": "2026-12-25",
-    "t0_all_fresh": true,
-    "t0_lagging_keys": [],
+    "latest_trade_date": "2026-12-29",
+    "prev_trade_date": "2026-12-28",
+    "t0_all_fresh": false,
+    "t0_lagging_keys": [
+      "csindex_000001",
+      "csindex_000300",
+      "csindex_000852",
+      "csindex_000985",
+      "csindex_000922",
+      "csindex_H00922",
+      "csindex_H00300",
+      "csindex_H00905",
+      "sz_sz399606",
+      "sz_sz399006",
+      "sz_sz399370",
+      "sz_sz399371",
+      "cbond_new_composite_wealth",
+      "sge_Au99_99",
+      "sge_Ag_TpD",
+      "sw_l1_amounts"
+    ],
     "failed_keys": [],
     "items": [
       {
@@ -29,7 +46,7 @@
         "label": "上证指数 · 日线与PE（L1/L2）",
         "source": "csindex:000001",
         "sla": "T+0",
-        "status": "OK",
+        "status": "LAGGING",
         "rows": 4127,
         "last_date": "2026-12-28",
         "error": null
@@ -39,7 +56,7 @@
         "label": "沪深300 · 日线与PE（L1/L2/L3）",
         "source": "csindex:000300",
         "sla": "T+0",
-        "status": "OK",
+        "status": "LAGGING",
         "rows": 4126,
         "last_date": "2026-12-28",
         "error": null
@@ -49,7 +66,7 @@
         "label": "中证1000 · 日线（L3大小盘）",
         "source": "csindex:000852",
         "sla": "T+0",
-        "status": "OK",
+        "status": "LAGGING",
         "rows": 4127,
         "last_date": "2026-12-28",
         "error": null
@@ -59,7 +76,7 @@
         "label": "中证全指 · 日线/PE/全A成交额（L1/L2）",
         "source": "csindex:000985",
         "sla": "T+0",
-        "status": "OK",
+        "status": "LAGGING",
         "rows": 4127,
         "last_date": "2026-12-28",
         "error": null
@@ -69,7 +86,7 @@
         "label": "中证红利 · 日线与PE（红利N5）",
         "source": "csindex:000922",
         "sla": "T+0",
-        "status": "OK",
+        "status": "LAGGING",
         "rows": 4127,
         "last_date": "2026-12-28",
         "error": null
@@ -79,7 +96,7 @@
         "label": "中证红利全收益 · 日线（创/红、红利N5/V2、L2回撤）",
         "source": "csindex:H00922",
         "sla": "T+0",
-        "status": "OK",
+        "status": "LAGGING",
         "rows": 4127,
         "last_date": "2026-12-28",
         "error": null
@@ -89,7 +106,7 @@
         "label": "沪深300全收益 · 日线（MARP指数参考）",
         "source": "csindex:H00300",
         "sla": "T+0",
-        "status": "OK",
+        "status": "LAGGING",
         "rows": 4127,
         "last_date": "2026-12-28",
         "error": null
@@ -99,7 +116,7 @@
         "label": "中证500全收益 · 日线（MARP指数参考）",
         "source": "csindex:H00905",
         "sla": "T+0",
-        "status": "OK",
+        "status": "LAGGING",
         "rows": 4127,
         "last_date": "2026-12-28",
         "error": null
@@ -110,8 +127,8 @@
         "source": "csindex:930950",
         "sla": "T+1",
         "status": "OK",
-        "rows": 4122,
-        "last_date": "2026-12-25",
+        "rows": 4123,
+        "last_date": "2026-12-28",
         "error": null
       },
       {
@@ -119,7 +136,7 @@
         "label": "创业板R全收益 · 日线（创/红WB、创/红GPT）",
         "source": "sina:sz399606",
         "sla": "T+0",
-        "status": "OK",
+        "status": "LAGGING",
         "rows": 4026,
         "last_date": "2026-12-28",
         "error": null
@@ -129,7 +146,7 @@
         "label": "创业板指 · 日线（L2趋势、L3成长/价值）",
         "source": "sina:sz399006",
         "sla": "T+0",
-        "status": "OK",
+        "status": "LAGGING",
         "rows": 4026,
         "last_date": "2026-12-28",
         "error": null
@@ -139,7 +156,7 @@
         "label": "国证成长 · 日线（L3成长/价值）",
         "source": "sina:sz399370",
         "sla": "T+0",
-        "status": "OK",
+        "status": "LAGGING",
         "rows": 4122,
         "last_date": "2026-12-28",
         "error": null
@@ -149,7 +166,7 @@
         "label": "国证价值 · 日线（L3成长/价值）",
         "source": "sina:sz399371",
         "sla": "T+0",
-        "status": "OK",
+        "status": "LAGGING",
         "rows": 4122,
         "last_date": "2026-12-28",
         "error": null
@@ -159,7 +176,7 @@
         "label": "中债新综合财富指数 · 日线（红利N5/V2配债）",
         "source": "bond_new_composite_index_cbond",
         "sla": "T+0",
-        "status": "OK",
+        "status": "LAGGING",
         "rows": 6249,
         "last_date": "2026-12-28",
         "error": null
@@ -190,8 +207,8 @@
         "source": "stock_margin_account_info",
         "sla": "T+1",
         "status": "OK",
-        "rows": 3458,
-        "last_date": "2026-12-25",
+        "rows": 3459,
+        "last_date": "2026-12-28",
         "error": null
       },
       {
@@ -229,7 +246,7 @@
         "label": "上海金现货 Au99.99（跨资产国内金银比）",
         "source": "sge:Au99.99",
         "sla": "T+0",
-        "status": "OK",
+        "status": "LAGGING",
         "rows": 2433,
         "last_date": "2026-12-28",
         "error": null
@@ -239,7 +256,7 @@
         "label": "上海银现货 Ag(T+D)（跨资产国内金银比）",
         "source": "sge:Ag(T+D)",
         "sla": "T+0",
-        "status": "OK",
+        "status": "LAGGING",
         "rows": 2433,
         "last_date": "2026-12-28",
         "error": null
@@ -249,7 +266,7 @@
         "label": "申万31个一级行业日成交额（L3行业拥挤度）",
         "source": "index_hist_sw(31/31)",
         "sla": "T+0",
-        "status": "OK",
+        "status": "LAGGING",
         "rows": 6525,
         "last_date": "2026-12-28",
         "error": null
@@ -298,17 +315,17 @@
   },
   "funnel": {
     "temperature": {
-      "temp_4f": 28.0,
-      "temp_3f_ex_erp": 32.7,
+      "temp_4f": 27.4,
+      "temp_3f_ex_erp": 31.9,
       "zone": "低估进攻",
       "components": {
         "erp": 14.0,
-        "fund_3y_cagr": 36.8,
+        "fund_3y_cagr": 34.5,
         "deposit_to_mcap": 15.8,
         "index_pe": 45.5
       },
       "deposit_last_month": "2026-11",
-      "deposit_days_ago": 57,
+      "deposit_days_ago": 58,
       "history": [
         {
           "date": "2016-01",
@@ -967,8 +984,8 @@
         },
         {
           "date": "2026-12",
-          "temp_4f": 29.5,
-          "temp_3f": 34.3
+          "temp_4f": 28.6,
+          "temp_3f": 33.2
         }
       ]
     },
@@ -987,7 +1004,7 @@
         "id": "l1_fund_3y",
         "layer": "L1",
         "name": "偏股基金3年滚动年化 (930950)",
-        "value": "+3.51% (分位 36.8%)",
+        "value": "+3.09% (分位 34.5%)",
         "light": "neutral",
         "status_text": "温和区间",
         "rule": "≤0%绿灯 / 20~25%黄灯转守 / ≥30%红灯顶部",
@@ -1001,7 +1018,7 @@
         "light": "neutral",
         "status_text": "水位适中",
         "rule": "≥2.0绿灯 / ≤1.3黄灯转守 / ≤1.0红灯泡沫",
-        "detail": "住户存款最新月份 2026-11（距今 57 天）"
+        "detail": "住户存款最新月份 2026-11（距今 58 天）"
       },
       {
         "id": "l1_pe",
@@ -1019,21 +1036,21 @@
         "id": "l2_margin_col",
         "layer": "L2",
         "name": "两融平均维持担保比例",
-        "value": "244.9% (1年回撤 -19.3%, 3年分位 11.9%)",
+        "value": "244.2% (1年回撤 -19.5%, 3年分位 10.3%)",
         "light": "green",
         "status_text": "杠杆出清",
         "rule": "≤240% 或 峰值回撤>18%且3年分位<25% 绿灯出清",
-        "detail": "数据日期 2026-12-25 (T+1)"
+        "detail": "数据日期 2026-12-28 (T+1)"
       },
       {
         "id": "l2_margin_ratio",
         "layer": "L2",
         "name": "融资交易占全A成交额比",
-        "value": "9.37%",
+        "value": "9.28%",
         "light": "neutral",
         "status_text": "情绪温和",
         "rule": "≤6%偏冷绿灯 / ≥11%偏热红灯",
-        "detail": "数据日期 2026-12-25 (T+1)"
+        "detail": "数据日期 2026-12-28 (T+1)"
       },
       {
         "id": "l2_turnover",
@@ -1227,11 +1244,11 @@
         "id": "l2_margin_col",
         "layer": "L2",
         "name": "两融平均维持担保比例",
-        "value": "244.9% (1年回撤 -19.3%, 3年分位 11.9%)",
+        "value": "244.2% (1年回撤 -19.5%, 3年分位 10.3%)",
         "light": "green",
         "status_text": "杠杆出清",
         "rule": "≤240% 或 峰值回撤>18%且3年分位<25% 绿灯出清",
-        "detail": "数据日期 2026-12-25 (T+1)"
+        "detail": "数据日期 2026-12-28 (T+1)"
       },
       {
         "id": "l2_trend_000001",
