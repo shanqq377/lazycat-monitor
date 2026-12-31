@@ -5,30 +5,13 @@
     "is_quarter_end": true,
     "is_month_start": false,
     "trade_days_to_month_end": 0,
-    "checked_at": "2026-12-31T07:00:44"
+    "checked_at": "2026-12-31T20:38:26"
   },
   "sla": {
     "latest_trade_date": "2026-12-31",
     "prev_trade_date": "2026-12-30",
-    "t0_all_fresh": false,
-    "t0_lagging_keys": [
-      "csindex_000001",
-      "csindex_000300",
-      "csindex_000852",
-      "csindex_000985",
-      "csindex_000922",
-      "csindex_H00922",
-      "csindex_H00300",
-      "csindex_H00905",
-      "sz_sz399606",
-      "sz_sz399006",
-      "sz_sz399370",
-      "sz_sz399371",
-      "cbond_new_composite_wealth",
-      "sge_Au99_99",
-      "sge_Ag_TpD",
-      "sw_l1_amounts"
-    ],
+    "t0_all_fresh": true,
+    "t0_lagging_keys": [],
     "failed_keys": [],
     "items": [
       {
@@ -46,9 +29,9 @@
         "label": "上证指数 · 日线与PE（L1/L2）",
         "source": "csindex:000001",
         "sla": "T+0",
-        "status": "LAGGING",
-        "rows": 4129,
-        "last_date": "2026-12-30",
+        "status": "OK",
+        "rows": 4130,
+        "last_date": "2026-12-31",
         "error": null
       },
       {
@@ -56,9 +39,9 @@
         "label": "沪深300 · 日线与PE（L1/L2/L3）",
         "source": "csindex:000300",
         "sla": "T+0",
-        "status": "LAGGING",
-        "rows": 4128,
-        "last_date": "2026-12-30",
+        "status": "OK",
+        "rows": 4129,
+        "last_date": "2026-12-31",
         "error": null
       },
       {
@@ -66,9 +49,9 @@
         "label": "中证1000 · 日线（L3大小盘）",
         "source": "csindex:000852",
         "sla": "T+0",
-        "status": "LAGGING",
-        "rows": 4129,
-        "last_date": "2026-12-30",
+        "status": "OK",
+        "rows": 4130,
+        "last_date": "2026-12-31",
         "error": null
       },
       {
@@ -76,9 +59,9 @@
         "label": "中证全指 · 日线/PE/全A成交额（L1/L2）",
         "source": "csindex:000985",
         "sla": "T+0",
-        "status": "LAGGING",
-        "rows": 4129,
-        "last_date": "2026-12-30",
+        "status": "OK",
+        "rows": 4130,
+        "last_date": "2026-12-31",
         "error": null
       },
       {
@@ -86,9 +69,9 @@
         "label": "中证红利 · 日线与PE（红利N5）",
         "source": "csindex:000922",
         "sla": "T+0",
-        "status": "LAGGING",
-        "rows": 4129,
-        "last_date": "2026-12-30",
+        "status": "OK",
+        "rows": 4130,
+        "last_date": "2026-12-31",
         "error": null
       },
       {
@@ -96,9 +79,9 @@
         "label": "中证红利全收益 · 日线（创/红、红利N5/V2、L2回撤）",
         "source": "csindex:H00922",
         "sla": "T+0",
-        "status": "LAGGING",
-        "rows": 4129,
-        "last_date": "2026-12-30",
+        "status": "OK",
+        "rows": 4130,
+        "last_date": "2026-12-31",
         "error": null
       },
       {
@@ -106,9 +89,9 @@
         "label": "沪深300全收益 · 日线（MARP指数参考）",
         "source": "csindex:H00300",
         "sla": "T+0",
-        "status": "LAGGING",
-        "rows": 4129,
-        "last_date": "2026-12-30",
+        "status": "OK",
+        "rows": 4130,
+        "last_date": "2026-12-31",
         "error": null
       },
       {
@@ -116,9 +99,9 @@
         "label": "中证500全收益 · 日线（MARP指数参考）",
         "source": "csindex:H00905",
         "sla": "T+0",
-        "status": "LAGGING",
-        "rows": 4129,
-        "last_date": "2026-12-30",
+        "status": "OK",
+        "rows": 4130,
+        "last_date": "2026-12-31",
         "error": null
       },
       {
@@ -136,9 +119,9 @@
         "label": "创业板R全收益 · 日线（创/红WB、创/红GPT）",
         "source": "sina:sz399606",
         "sla": "T+0",
-        "status": "LAGGING",
-        "rows": 4028,
-        "last_date": "2026-12-30",
+        "status": "OK",
+        "rows": 4029,
+        "last_date": "2026-12-31",
         "error": null
       },
       {
@@ -146,9 +129,9 @@
         "label": "创业板指 · 日线（L2趋势、L3成长/价值）",
         "source": "sina:sz399006",
         "sla": "T+0",
-        "status": "LAGGING",
-        "rows": 4028,
-        "last_date": "2026-12-30",
+        "status": "OK",
+        "rows": 4029,
+        "last_date": "2026-12-31",
         "error": null
       },
       {
@@ -156,9 +139,9 @@
         "label": "国证成长 · 日线（L3成长/价值）",
         "source": "sina:sz399370",
         "sla": "T+0",
-        "status": "LAGGING",
-        "rows": 4124,
-        "last_date": "2026-12-30",
+        "status": "OK",
+        "rows": 4125,
+        "last_date": "2026-12-31",
         "error": null
       },
       {
@@ -166,9 +149,9 @@
         "label": "国证价值 · 日线（L3成长/价值）",
         "source": "sina:sz399371",
         "sla": "T+0",
-        "status": "LAGGING",
-        "rows": 4124,
-        "last_date": "2026-12-30",
+        "status": "OK",
+        "rows": 4125,
+        "last_date": "2026-12-31",
         "error": null
       },
       {
@@ -176,9 +159,9 @@
         "label": "中债新综合财富指数 · 日线（红利N5/V2配债）",
         "source": "bond_new_composite_index_cbond",
         "sla": "T+0",
-        "status": "LAGGING",
-        "rows": 6251,
-        "last_date": "2026-12-30",
+        "status": "OK",
+        "rows": 6252,
+        "last_date": "2026-12-31",
         "error": null
       },
       {
@@ -187,8 +170,8 @@
         "source": "bond_zh_us_yield_em",
         "sla": "T+1",
         "status": "OK",
-        "rows": 4247,
-        "last_date": "2026-12-30",
+        "rows": 4248,
+        "last_date": "2026-12-31",
         "error": null
       },
       {
@@ -197,8 +180,8 @@
         "source": "index_value_csindex:000922",
         "sla": "T+1",
         "status": "OK",
-        "rows": 26,
-        "last_date": "2026-12-30",
+        "rows": 27,
+        "last_date": "2026-12-31",
         "error": null
       },
       {
@@ -237,8 +220,8 @@
         "source": "index_hk_daily_sina:HSTECH",
         "sla": "HK",
         "status": "OK",
-        "rows": 1567,
-        "last_date": "2026-12-30",
+        "rows": 1568,
+        "last_date": "2026-12-31",
         "error": null
       },
       {
@@ -246,9 +229,9 @@
         "label": "上海金现货 Au99.99（跨资产国内金银比）",
         "source": "sge:Au99.99",
         "sla": "T+0",
-        "status": "LAGGING",
-        "rows": 2435,
-        "last_date": "2026-12-30",
+        "status": "OK",
+        "rows": 2436,
+        "last_date": "2026-12-31",
         "error": null
       },
       {
@@ -256,9 +239,9 @@
         "label": "上海银现货 Ag(T+D)（跨资产国内金银比）",
         "source": "sge:Ag(T+D)",
         "sla": "T+0",
-        "status": "LAGGING",
-        "rows": 2435,
-        "last_date": "2026-12-30",
+        "status": "OK",
+        "rows": 2436,
+        "last_date": "2026-12-31",
         "error": null
       },
       {
@@ -266,9 +249,9 @@
         "label": "申万31个一级行业日成交额（L3行业拥挤度）",
         "source": "index_hist_sw(31/31)",
         "sla": "T+0",
-        "status": "LAGGING",
-        "rows": 6527,
-        "last_date": "2026-12-30",
+        "status": "OK",
+        "rows": 6528,
+        "last_date": "2026-12-31",
         "error": null
       },
       {
@@ -287,8 +270,8 @@
         "source": "fund_em:160119",
         "sla": "T+1",
         "status": "OK",
-        "rows": 4186,
-        "last_date": "2026-12-30",
+        "rows": 4187,
+        "last_date": "2026-12-31",
         "error": null
       },
       {
@@ -297,8 +280,8 @@
         "source": "fund_em:161119",
         "sla": "T+1",
         "status": "OK",
-        "rows": 3433,
-        "last_date": "2026-12-30",
+        "rows": 3434,
+        "last_date": "2026-12-31",
         "error": null
       },
       {
@@ -307,22 +290,22 @@
         "source": "fund_em:000216",
         "sla": "T+1",
         "status": "OK",
-        "rows": 3247,
-        "last_date": "2026-12-30",
+        "rows": 3248,
+        "last_date": "2026-12-31",
         "error": null
       }
     ]
   },
   "funnel": {
     "temperature": {
-      "temp_4f": 30.8,
-      "temp_3f_ex_erp": 34.8,
+      "temp_4f": 31.4,
+      "temp_3f_ex_erp": 35.2,
       "zone": "均衡震荡",
       "components": {
-        "erp": 18.6,
+        "erp": 20.1,
         "fund_3y_cagr": 37.8,
         "deposit_to_mcap": 15.8,
-        "index_pe": 50.9
+        "index_pe": 52.1
       },
       "deposit_last_month": "2026-11",
       "deposit_days_ago": 60,
@@ -984,8 +967,8 @@
         },
         {
           "date": "2026-12",
-          "temp_4f": 30.7,
-          "temp_3f": 35.1
+          "temp_4f": 31.6,
+          "temp_3f": 35.4
         }
       ]
     },
@@ -994,7 +977,7 @@
         "id": "l1_erp",
         "layer": "L1",
         "name": "股债性价比 (沪深300 ERP)",
-        "value": "5.99% (分位 81.4%)",
+        "value": "5.95% (分位 79.9%)",
         "light": "green",
         "status_text": "高性价比",
         "rule": "≥75%分位绿灯 / <25%分位红灯",
@@ -1024,11 +1007,11 @@
         "id": "l1_pe",
         "layer": "L1",
         "name": "宽基绝对估值 PE-TTM",
-        "value": "沪深300 13.24(50.9%)",
+        "value": "沪深300 13.30(52.1%)",
         "light": "neutral",
         "status_text": "估值合理",
         "rule": "<20%分位绿灯 / >80%分位或上证PE≥17红灯",
-        "detail": "上证 14.51(61.4%) | 中证全指 16.07(43.2%)"
+        "detail": "上证 14.59(63.0%) | 中证全指 16.23(45.1%)"
       }
     ],
     "l2": [
@@ -1056,7 +1039,7 @@
         "id": "l2_turnover",
         "layer": "L2",
         "name": "全A日换手率 (总市值口径)",
-        "value": "1.20%",
+        "value": "1.26%",
         "light": "neutral",
         "status_text": "温和换手",
         "rule": "≤0.7%地量绿灯 / ≥3.0%狂热红灯",
@@ -1066,37 +1049,37 @@
         "id": "l2_trend_000001",
         "layer": "L2",
         "name": "上证指数 趋势与右侧确认",
-        "value": "3583.57 | MA60下 | DIF≤0 | 破年线",
+        "value": "3610.97 | MA60下 | DIF≤0 | 破年线",
         "light": "red",
         "status_text": "跌破年线",
         "rule": "连续3日>MA60且DIF>0确认右侧；跌破250日年线警戒",
-        "detail": "120日乖离 -5.0% | 250日乖离 -8.7%"
+        "detail": "120日乖离 -4.2% | 250日乖离 -8.0%"
       },
       {
         "id": "l2_trend_000300",
         "layer": "L2",
         "name": "沪深300 趋势与右侧确认",
-        "value": "3950.52 | MA60下 | DIF≤0 | 破年线",
+        "value": "3985.80 | MA60下 | DIF≤0 | 破年线",
         "light": "red",
         "status_text": "跌破年线",
         "rule": "连续3日>MA60且DIF>0确认右侧；跌破250日年线警戒",
-        "detail": "120日乖离 -8.6% | 250日乖离 -13.0%"
+        "detail": "120日乖离 -7.7% | 250日乖离 -12.2%"
       },
       {
         "id": "l2_trend_399006",
         "layer": "L2",
         "name": "创业板指 趋势与右侧确认",
-        "value": "2195.34 | MA60下 | DIF≤0 | 破年线",
+        "value": "2227.20 | MA60下 | DIF≤0 | 破年线",
         "light": "red",
         "status_text": "跌破年线",
         "rule": "连续3日>MA60且DIF>0确认右侧；跌破250日年线警戒",
-        "detail": "120日乖离 -26.0% | 250日乖离 -33.1%"
+        "detail": "120日乖离 -24.6% | 250日乖离 -32.1%"
       },
       {
         "id": "l2_sh_macd_m",
         "layer": "L2",
         "name": "上证月线 MACD",
-        "value": "DIF=88.6 / DEA=157.7 | 月末正式死叉 [最高警戒]",
+        "value": "DIF=90.8 / DEA=158.2 | 月末正式死叉 [最高警戒]",
         "light": "red",
         "status_text": "月末死叉",
         "rule": "月线MACD死叉为最高级别大周期警戒",
@@ -1106,7 +1089,7 @@
         "id": "l2_div_dd",
         "layer": "L2",
         "name": "中证红利回撤交易尺子 (H00922)",
-        "value": "回撤 -1.27% | 股息率 4.37%",
+        "value": "回撤 -1.76% | 股息率 4.10%",
         "light": "neutral",
         "status_text": "正常波动",
         "rule": "股息率>4%前提下：回撤≥10%常规击球区 / ≥15%熊市极值区",
@@ -1118,7 +1101,7 @@
         "id": "l3_size_style",
         "layer": "L3",
         "name": "大小盘风格 (沪深300 / 中证1000)",
-        "value": "0.672 (5年分位 89.4%, 20日 +3.6%)",
+        "value": "0.663 (5年分位 87.3%, 20日 +3.2%)",
         "light": "blue",
         "status_text": "大盘风格占优",
         "rule": "比值高位/向上大盘占优，低位/向下小盘占优",
@@ -1128,7 +1111,7 @@
         "id": "l3_gv_style",
         "layer": "L3",
         "name": "成长/价值双比值交叉校验",
-        "value": "创/300=0.556(30.1%) | 国证成/价=0.562(2.5%)",
+        "value": "创/300=0.559(32.2%) | 国证成/价=0.572(7.0%)",
         "light": "purple",
         "status_text": "价值风格占优",
         "rule": "双比值并看：高位成长占优/过热，低位价值占优",
@@ -1138,21 +1121,21 @@
         "id": "l3_div5_crowd",
         "layer": "L3",
         "name": "红利核心五行业成交占比",
-        "value": "7.94%",
+        "value": "7.77%",
         "light": "neutral",
         "status_text": "热度适中",
         "rule": "≤5%冷门底绿灯 / 10%~13%拥挤警戒红灯",
-        "detail": "银行/煤炭/石油石化/公用事业/交通运输 (截至 2026-12-30)"
+        "detail": "银行/煤炭/石油石化/公用事业/交通运输 (截至 2026-12-31)"
       },
       {
         "id": "l3_tmt_crowd",
         "layer": "L3",
         "name": "科技(电子/通信/TMT)虹吸拥挤度",
-        "value": "电子 18.1% | 电子+通信 24.4% | TMT合计 38.1%",
+        "value": "电子 17.8% | 电子+通信 23.9% | TMT合计 40.4%",
         "light": "neutral",
         "status_text": "热度适中",
         "rule": "电子≥25~28% 或 电子+通信≥40% 虹吸警戒",
-        "detail": "截至 2026-12-30"
+        "detail": "截至 2026-12-31"
       }
     ],
     "cross_asset": [
@@ -1170,63 +1153,63 @@
         "id": "cross_hstech",
         "layer": "Cross",
         "name": "恒生科技指数 (HSTECH)",
-        "value": "3525.4 | 年线乖离 -24.2% | RSI14=44.2",
+        "value": "3528.6 | 年线乖离 -24.0% | RSI14=44.5",
         "light": "neutral",
         "status_text": "区间震荡",
         "rule": "RSI>70超买红灯 / RSI<30超卖绿灯",
-        "detail": "数据日期 2026-12-30 (HK)"
+        "detail": "数据日期 2026-12-31 (HK)"
       },
       {
         "id": "cross_gold_silver",
         "layer": "Cross",
         "name": "国内金银比 (Au×1000 / Ag)",
-        "value": "77.8 (5年分位 34.7%)",
+        "value": "76.0 (5年分位 25.7%)",
         "light": "neutral",
         "status_text": "比值均衡",
         "rule": "极高分位提示白银相对低估 / 极低分位提示白银偏热",
-        "detail": "Au99.99=765.53元/克 | Ag(T+D)=9840元/千克"
+        "detail": "Au99.99=768.36元/克 | Ag(T+D)=10114元/千克"
       }
     ],
     "sw_top10": [
       {
         "name": "电子",
-        "pct": 18.1
+        "pct": 17.85
       },
       {
         "name": "计算机",
-        "pct": 11.63
+        "pct": 14.25
       },
       {
         "name": "机械设备",
-        "pct": 8.88
+        "pct": 8.43
       },
       {
         "name": "电力设备",
-        "pct": 8.05
-      },
-      {
-        "name": "通信",
-        "pct": 6.34
+        "pct": 6.84
       },
       {
         "name": "有色金属",
-        "pct": 5.19
+        "pct": 6.79
       },
       {
-        "name": "汽车",
-        "pct": 5.01
+        "name": "通信",
+        "pct": 6.07
       },
       {
         "name": "医药生物",
-        "pct": 4.77
+        "pct": 4.79
+      },
+      {
+        "name": "汽车",
+        "pct": 4.76
       },
       {
         "name": "基础化工",
-        "pct": 4.0
+        "pct": 3.67
       },
       {
         "name": "银行",
-        "pct": 2.94
+        "pct": 3.12
       }
     ],
     "alerts": [
@@ -1234,7 +1217,7 @@
         "id": "l1_erp",
         "layer": "L1",
         "name": "股债性价比 (沪深300 ERP)",
-        "value": "5.99% (分位 81.4%)",
+        "value": "5.95% (分位 79.9%)",
         "light": "green",
         "status_text": "高性价比",
         "rule": "≥75%分位绿灯 / <25%分位红灯",
@@ -1254,37 +1237,37 @@
         "id": "l2_trend_000001",
         "layer": "L2",
         "name": "上证指数 趋势与右侧确认",
-        "value": "3583.57 | MA60下 | DIF≤0 | 破年线",
+        "value": "3610.97 | MA60下 | DIF≤0 | 破年线",
         "light": "red",
         "status_text": "跌破年线",
         "rule": "连续3日>MA60且DIF>0确认右侧；跌破250日年线警戒",
-        "detail": "120日乖离 -5.0% | 250日乖离 -8.7%"
+        "detail": "120日乖离 -4.2% | 250日乖离 -8.0%"
       },
       {
         "id": "l2_trend_000300",
         "layer": "L2",
         "name": "沪深300 趋势与右侧确认",
-        "value": "3950.52 | MA60下 | DIF≤0 | 破年线",
+        "value": "3985.80 | MA60下 | DIF≤0 | 破年线",
         "light": "red",
         "status_text": "跌破年线",
         "rule": "连续3日>MA60且DIF>0确认右侧；跌破250日年线警戒",
-        "detail": "120日乖离 -8.6% | 250日乖离 -13.0%"
+        "detail": "120日乖离 -7.7% | 250日乖离 -12.2%"
       },
       {
         "id": "l2_trend_399006",
         "layer": "L2",
         "name": "创业板指 趋势与右侧确认",
-        "value": "2195.34 | MA60下 | DIF≤0 | 破年线",
+        "value": "2227.20 | MA60下 | DIF≤0 | 破年线",
         "light": "red",
         "status_text": "跌破年线",
         "rule": "连续3日>MA60且DIF>0确认右侧；跌破250日年线警戒",
-        "detail": "120日乖离 -26.0% | 250日乖离 -33.1%"
+        "detail": "120日乖离 -24.6% | 250日乖离 -32.1%"
       },
       {
         "id": "l2_sh_macd_m",
         "layer": "L2",
         "name": "上证月线 MACD",
-        "value": "DIF=88.6 / DEA=157.7 | 月末正式死叉 [最高警戒]",
+        "value": "DIF=90.8 / DEA=158.2 | 月末正式死叉 [最高警戒]",
         "light": "red",
         "status_text": "月末死叉",
         "rule": "月线MACD死叉为最高级别大周期警戒",
@@ -1306,17 +1289,17 @@
     {
       "key": "rotation_wb",
       "name": "创/红 (WB)",
-      "status_label": "⚠️ 待补数，暂缓调仓",
-      "signal_date": "2026-12-30",
+      "status_label": "📌 正式调仓指令",
+      "signal_date": "2026-12-31",
       "target_summary": "创业板(159915) 0.0% ｜ 中证红利(515080) 100.0% ｜ 现金(511880) 0.0%",
       "delta_summary": "无明显变动（微调<1%可忽略）",
-      "factor_summary": "250日动量: 创 -28.7% vs 红 +8.1% ｜ 20日波动: 创 26.6% / 红 10.4%",
+      "factor_summary": "250日动量: 创 -28.0% vs 红 +7.4% ｜ 20日波动: 创 27.6% / 红 10.6%",
       "metrics": {
         "start_date": "2016-02-01",
-        "end_date": "2026-12-30",
-        "days": 2651,
-        "total_ret": 4.168,
-        "cagr": 0.1691,
+        "end_date": "2026-12-31",
+        "days": 2652,
+        "total_ret": 4.1426,
+        "cagr": 0.1684,
         "ann_vol": 0.1744,
         "max_dd": -0.2638,
         "sharpe": 0.97,
@@ -3554,32 +3537,32 @@
         },
         {
           "date": "2027-01-01",
-          "nav": 5.168
+          "nav": 5.1426
         },
         {
-          "date": "2026-12-30",
-          "nav": 5.168
+          "date": "2026-12-31",
+          "nav": 5.1426
         }
       ]
     },
     {
       "key": "rotation_gpt",
       "name": "创/红 (GPT)",
-      "status_label": "⚠️ 待补数，暂缓调仓",
-      "signal_date": "2026-12-30",
+      "status_label": "📌 正式调仓指令",
+      "signal_date": "2026-12-31",
       "target_summary": "创业板(159915) 0% ｜ 中证红利(515080) 100% ｜ 现金(511880) 0%",
       "delta_summary": "无明显变动（微调<1%可忽略）",
-      "factor_summary": "季度方向=div ｜ 20日波动: 创 26.6% / 红 10.4% ｜ 红利走弱=False ｜ 转查红利未走弱，满仓红利",
+      "factor_summary": "季度方向=div ｜ 20日波动: 创 27.6% / 红 10.6% ｜ 红利走弱=False ｜ 转查红利未走弱，满仓红利",
       "metrics": {
         "start_date": "2016-02-01",
-        "end_date": "2026-12-30",
-        "days": 2651,
-        "total_ret": 9.5172,
-        "cagr": 0.2508,
+        "end_date": "2026-12-31",
+        "days": 2652,
+        "total_ret": 9.4655,
+        "cagr": 0.2501,
         "ann_vol": 0.1803,
         "max_dd": -0.198,
         "sharpe": 1.39,
-        "calmar": 1.27,
+        "calmar": 1.26,
         "monthly_win_rate": 0.6385
       },
       "nav_curve": [
@@ -5813,27 +5796,27 @@
         },
         {
           "date": "2027-01-01",
-          "nav": 10.5172
+          "nav": 10.4655
         },
         {
-          "date": "2026-12-30",
-          "nav": 10.5172
+          "date": "2026-12-31",
+          "nav": 10.4655
         }
       ]
     },
     {
       "key": "dividend_n5",
       "name": "红利 N5",
-      "status_label": "⚠️ 待补数，暂缓调仓",
-      "signal_date": "2026-12-30",
+      "status_label": "📌 正式调仓指令",
+      "signal_date": "2026-12-31",
       "target_summary": "中证红利(515080) 0.0% ｜ 债券(511010) 100.0%",
       "delta_summary": "无明显变动（微调<1%可忽略）",
-      "factor_summary": "ERP分位 p1=0.2% (A=0.00, 折扣E=0.00) ｜ 120日偏离分位 p2=72.5% (B=0.05)",
+      "factor_summary": "ERP分位 p1=0.7% (A=0.00, 折扣E=0.00) ｜ 120日偏离分位 p2=66.2% (B=0.18)",
       "metrics": {
         "start_date": "2016-01-04",
-        "end_date": "2026-12-30",
-        "days": 2750,
-        "total_ret": 1.8998,
+        "end_date": "2026-12-31",
+        "days": 2751,
+        "total_ret": 1.899,
         "cagr": 0.1025,
         "ann_vol": 0.0842,
         "max_dd": -0.1232,
@@ -8112,28 +8095,28 @@
         },
         {
           "date": "2027-01-01",
-          "nav": 2.8998
+          "nav": 2.899
         },
         {
-          "date": "2026-12-30",
-          "nav": 2.8998
+          "date": "2026-12-31",
+          "nav": 2.899
         }
       ]
     },
     {
       "key": "dividend_v2",
       "name": "红利 V2",
-      "status_label": "⚠️ 待补数，暂缓调仓",
-      "signal_date": "2026-12-30",
-      "target_summary": "中证红利(515080) 5.0% ｜ 债券(511010) 95.0%",
-      "delta_summary": "红利 -73.9% / 债 +73.9%",
-      "factor_summary": "120日均线偏离 +3.29% ｜ 5年分位 p2=72.5%",
+      "status_label": "📌 正式调仓指令",
+      "signal_date": "2026-12-31",
+      "target_summary": "中证红利(515080) 17.5% ｜ 债券(511010) 82.5%",
+      "delta_summary": "红利 -61.4% / 债 +61.4%",
+      "factor_summary": "120日均线偏离 +2.71% ｜ 5年分位 p2=66.2%",
       "metrics": {
         "start_date": "2016-01-04",
-        "end_date": "2026-12-30",
-        "days": 2750,
-        "total_ret": 2.003,
-        "cagr": 0.1061,
+        "end_date": "2026-12-31",
+        "days": 2751,
+        "total_ret": 1.9911,
+        "cagr": 0.1056,
         "ann_vol": 0.109,
         "max_dd": -0.2106,
         "sharpe": 0.97,
@@ -10411,28 +10394,28 @@
         },
         {
           "date": "2027-01-01",
-          "nav": 3.003
+          "nav": 2.9911
         },
         {
-          "date": "2026-12-30",
-          "nav": 3.003
+          "date": "2026-12-31",
+          "nav": 2.9911
         }
       ]
     },
     {
       "key": "marp",
       "name": "MARP 40:40:20",
-      "status_label": "⚠️ 待补数，暂缓调仓",
-      "signal_date": "2026-12-30",
+      "status_label": "📌 正式调仓指令",
+      "signal_date": "2026-12-31",
       "target_summary": "1x[300:4.8% 500:1.7% 债:92.0% 金:1.5%] ｜ 2x[300:9.7% 500:3.4% 债:84.0% 金:3.0%] ｜ 3x[300:14.5% 500:5.1% 债:76.0% 金:4.5%] ｜ 5x[300:24.1% 500:8.4% 债:60.0% 金:7.5%]",
       "delta_summary": "无明显变动（微调<1%可忽略） (1x基准)",
-      "factor_summary": "1x股金合计=8.01% (300:4.83% / 500:1.69% / 金:1.49% / 债:91.99%)",
+      "factor_summary": "1x股金合计=8.00% (300:4.83% / 500:1.69% / 金:1.49% / 债:92.00%)",
       "extra_note": "请勿用30年国债ETF(511090)替代综合债仓位，避免久期放大破坏风险平价",
       "metrics": {
         "start_date": "2014-09-01",
-        "end_date": "2026-12-30",
-        "days": 3005,
-        "total_ret": 0.933,
+        "end_date": "2026-12-31",
+        "days": 3006,
+        "total_ret": 0.9332,
         "cagr": 0.0568,
         "ann_vol": 0.0187,
         "max_dd": -0.0309,
@@ -12967,11 +12950,11 @@
         },
         {
           "date": "2027-01-01",
-          "nav": 1.933
+          "nav": 1.9332
         },
         {
-          "date": "2026-12-30",
-          "nav": 1.933
+          "date": "2026-12-31",
+          "nav": 1.9332
         }
       ]
     }
